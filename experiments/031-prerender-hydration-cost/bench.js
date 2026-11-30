@@ -92,7 +92,7 @@ function shape(label) {
   };
 }
 
-const results = { repo, runs, timings: { default: [], zero: [] }, shapes: {} };
+const results = { repo: repo.split("/").slice(-1)[0] || repo, runs, timings: { default: [], zero: [] }, shapes: {} };
 const set = (variant) => writeFileSync(layout, variant === "zero" ? original.trimEnd() + zero : original);
 try {
   for (let i = 0; i < runs; i += 1) {
