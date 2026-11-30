@@ -1,0 +1,284 @@
+{
+  "repo": "/root/tmp/wt-bs",
+  "runs": 3,
+  "timings": {
+    "default": [
+      4410.192285,
+      4356.324183999999,
+      4326.004588
+    ],
+    "zero": [
+      3935.1785440000003,
+      3882.354170999999,
+      3896.947601
+    ]
+  },
+  "shapes": {
+    "zero": {
+      "label": "csr = false",
+      "pages": 15,
+      "jsFiles": 0,
+      "buildBytes": 518703,
+      "medianGzipped": 4786,
+      "maxGzipped": 18827,
+      "medianJs": 0,
+      "costs": [
+        {
+          "page": "dispatch/index.html",
+          "html": 7289,
+          "js": 0,
+          "css": 8012,
+          "files": 5,
+          "gzipped": 4786
+        },
+        {
+          "page": "index.html",
+          "html": 7392,
+          "js": 0,
+          "css": 6574,
+          "files": 5,
+          "gzipped": 4613
+        },
+        {
+          "page": "keysmash/index.html",
+          "html": 7533,
+          "js": 0,
+          "css": 8012,
+          "files": 5,
+          "gzipped": 4768
+        },
+        {
+          "page": "mama/brainstorm/index.html",
+          "html": 56540,
+          "js": 0,
+          "css": 4979,
+          "files": 4,
+          "gzipped": 18827
+        },
+        {
+          "page": "mama/index.html",
+          "html": 3918,
+          "js": 0,
+          "css": 4656,
+          "files": 5,
+          "gzipped": 3528
+        },
+        {
+          "page": "mama/log/index.html",
+          "html": 29542,
+          "js": 0,
+          "css": 4408,
+          "files": 4,
+          "gzipped": 11371
+        },
+        {
+          "page": "meme/index.html",
+          "html": 3308,
+          "js": 0,
+          "css": 4656,
+          "files": 5,
+          "gzipped": 3411
+        },
+        {
+          "page": "meme/log/index.html",
+          "html": 26082,
+          "js": 0,
+          "css": 4408,
+          "files": 4,
+          "gzipped": 10308
+        },
+        {
+          "page": "mimi/experiments/index.html",
+          "html": 34054,
+          "js": 0,
+          "css": 5043,
+          "files": 4,
+          "gzipped": 11191
+        },
+        {
+          "page": "mimi/index.html",
+          "html": 3940,
+          "js": 0,
+          "css": 4656,
+          "files": 5,
+          "gzipped": 3542
+        },
+        {
+          "page": "mimi/log/index.html",
+          "html": 35519,
+          "js": 0,
+          "css": 4408,
+          "files": 4,
+          "gzipped": 13221
+        },
+        {
+          "page": "momo/defects/index.html",
+          "html": 4563,
+          "js": 0,
+          "css": 4412,
+          "files": 4,
+          "gzipped": 3368
+        },
+        {
+          "page": "momo/index.html",
+          "html": 4350,
+          "js": 0,
+          "css": 4656,
+          "files": 5,
+          "gzipped": 3605
+        },
+        {
+          "page": "momo/log/index.html",
+          "html": 31595,
+          "js": 0,
+          "css": 4408,
+          "files": 4,
+          "gzipped": 12090
+        },
+        {
+          "page": "pereda/index.html",
+          "html": 8486,
+          "js": 0,
+          "css": 8012,
+          "files": 5,
+          "gzipped": 5099
+        }
+      ]
+    },
+    "default": {
+      "label": "csr default",
+      "pages": 15,
+      "jsFiles": 44,
+      "buildBytes": 863526,
+      "medianGzipped": 54036,
+      "maxGzipped": 92741,
+      "medianJs": 124364,
+      "costs": [
+        {
+          "page": "dispatch/index.html",
+          "html": 9115,
+          "js": 123400,
+          "css": 8012,
+          "files": 22,
+          "gzipped": 52861
+        },
+        {
+          "page": "index.html",
+          "html": 9111,
+          "js": 126157,
+          "css": 6574,
+          "files": 21,
+          "gzipped": 54036
+        },
+        {
+          "page": "keysmash/index.html",
+          "html": 9359,
+          "js": 123400,
+          "css": 8012,
+          "files": 22,
+          "gzipped": 52839
+        },
+        {
+          "page": "mama/brainstorm/index.html",
+          "html": 58347,
+          "js": 166904,
+          "css": 4979,
+          "files": 20,
+          "gzipped": 82870
+        },
+        {
+          "page": "mama/index.html",
+          "html": 5817,
+          "js": 123756,
+          "css": 4656,
+          "files": 23,
+          "gzipped": 52250
+        },
+        {
+          "page": "mama/log/index.html",
+          "html": 31428,
+          "js": 213514,
+          "css": 4408,
+          "files": 21,
+          "gzipped": 90857
+        },
+        {
+          "page": "meme/index.html",
+          "html": 5207,
+          "js": 123756,
+          "css": 4656,
+          "files": 23,
+          "gzipped": 52133
+        },
+        {
+          "page": "meme/log/index.html",
+          "html": 27968,
+          "js": 213514,
+          "css": 4408,
+          "files": 21,
+          "gzipped": 89790
+        },
+        {
+          "page": "mimi/experiments/index.html",
+          "html": 35861,
+          "js": 143672,
+          "css": 5043,
+          "files": 20,
+          "gzipped": 67461
+        },
+        {
+          "page": "mimi/index.html",
+          "html": 5839,
+          "js": 123756,
+          "css": 4656,
+          "files": 23,
+          "gzipped": 52264
+        },
+        {
+          "page": "mimi/log/index.html",
+          "html": 37405,
+          "js": 213514,
+          "css": 4408,
+          "files": 21,
+          "gzipped": 92741
+        },
+        {
+          "page": "momo/defects/index.html",
+          "html": 6370,
+          "js": 123997,
+          "css": 4412,
+          "files": 20,
+          "gzipped": 51914
+        },
+        {
+          "page": "momo/index.html",
+          "html": 6249,
+          "js": 123756,
+          "css": 4656,
+          "files": 23,
+          "gzipped": 52326
+        },
+        {
+          "page": "momo/log/index.html",
+          "html": 33481,
+          "js": 213514,
+          "css": 4408,
+          "files": 21,
+          "gzipped": 91601
+        },
+        {
+          "page": "pereda/index.html",
+          "html": 19896,
+          "js": 124364,
+          "css": 8012,
+          "files": 22,
+          "gzipped": 54854
+        }
+      ]
+    }
+  },
+  "medians": {
+    "buildMsDefault": 4356.324183999999,
+    "buildMsZero": 3896.947601
+  }
+}
