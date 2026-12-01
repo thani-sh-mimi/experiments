@@ -1,16 +1,16 @@
 {
-  "repo": "/root/tmp/wt-fix",
+  "repo": "_mimi_spike",
   "runs": 3,
   "timings": {
     "default": [
-      4368.0016669999995,
-      4361.573377000001,
-      4345.236888000003
+      4379.600178000001,
+      4331.97185,
+      4396.303586000002
     ],
     "zero": [
-      3892.406648000001,
-      3872.244091999999,
-      3898.3402920000008
+      3859.3240969999997,
+      3894.511941999999,
+      3876.8265869999996
     ]
   },
   "shapes": {
@@ -18,8 +18,8 @@
       "label": "csr = false",
       "pages": 16,
       "jsFiles": 0,
-      "buildBytes": 532763,
-      "medianGzipped": 5014,
+      "buildBytes": 533870,
+      "medianGzipped": 5093,
       "maxGzipped": 18827,
       "medianJs": 0,
       "costs": [
@@ -113,11 +113,11 @@
         },
         {
           "page": "mimi/log/index.html",
-          "html": 37572,
+          "html": 38194,
           "js": 0,
           "css": 4408,
           "files": 4,
-          "gzipped": 13823
+          "gzipped": 14051
         },
         {
           "page": "momo/defects/index.html",
@@ -145,11 +145,11 @@
         },
         {
           "page": "pereda/index.html",
-          "html": 8001,
+          "html": 8486,
           "js": 0,
           "css": 8012,
           "files": 5,
-          "gzipped": 5014
+          "gzipped": 5099
         }
       ]
     },
@@ -157,22 +157,22 @@
       "label": "csr default",
       "pages": 16,
       "jsFiles": 46,
-      "buildBytes": 878200,
-      "medianGzipped": 54060,
-      "maxGzipped": 94480,
+      "buildBytes": 889455,
+      "medianGzipped": 54879,
+      "maxGzipped": 94919,
       "medianJs": 126372,
       "costs": [
         {
           "page": "dispatch/index.html",
-          "html": 9115,
+          "html": 9113,
           "js": 123590,
           "css": 8012,
           "files": 22,
-          "gzipped": 52887
+          "gzipped": 52886
         },
         {
           "page": "index.html",
-          "html": 9111,
+          "html": 9109,
           "js": 126372,
           "css": 6574,
           "files": 21,
@@ -180,7 +180,7 @@
         },
         {
           "page": "keysmash/index.html",
-          "html": 9359,
+          "html": 9357,
           "js": 123590,
           "css": 8012,
           "files": 22,
@@ -188,7 +188,7 @@
         },
         {
           "page": "mama/brainstorm/index.html",
-          "html": 58436,
+          "html": 58434,
           "js": 170378,
           "css": 4979,
           "files": 21,
@@ -196,7 +196,7 @@
         },
         {
           "page": "mama/index.html",
-          "html": 5817,
+          "html": 5815,
           "js": 123971,
           "css": 4656,
           "files": 23,
@@ -204,15 +204,15 @@
         },
         {
           "page": "mama/log/index.html",
-          "html": 31428,
-          "js": 216504,
+          "html": 31426,
+          "js": 217100,
           "css": 4408,
           "files": 21,
-          "gzipped": 91990
+          "gzipped": 92200
         },
         {
           "page": "meme/index.html",
-          "html": 5207,
+          "html": 5205,
           "js": 123971,
           "css": 4656,
           "files": 23,
@@ -220,15 +220,15 @@
         },
         {
           "page": "meme/log/index.html",
-          "html": 27968,
-          "js": 216504,
+          "html": 27966,
+          "js": 217100,
           "css": 4408,
           "files": 21,
-          "gzipped": 90930
+          "gzipped": 91135
         },
         {
           "page": "mimi/brainstorm/index.html",
-          "html": 10186,
+          "html": 10184,
           "js": 170378,
           "css": 4979,
           "files": 21,
@@ -236,7 +236,7 @@
         },
         {
           "page": "mimi/experiments/index.html",
-          "html": 36447,
+          "html": 36445,
           "js": 143887,
           "css": 5043,
           "files": 20,
@@ -244,7 +244,7 @@
         },
         {
           "page": "mimi/index.html",
-          "html": 6425,
+          "html": 6423,
           "js": 123971,
           "css": 4656,
           "files": 23,
@@ -252,49 +252,49 @@
         },
         {
           "page": "mimi/log/index.html",
-          "html": 39458,
-          "js": 216504,
+          "html": 40078,
+          "js": 217100,
           "css": 4408,
           "files": 21,
-          "gzipped": 94480
+          "gzipped": 94919
         },
         {
           "page": "momo/defects/index.html",
-          "html": 7696,
+          "html": 7694,
           "js": 125583,
           "css": 4412,
           "files": 20,
-          "gzipped": 53143
+          "gzipped": 53144
         },
         {
           "page": "momo/index.html",
-          "html": 6249,
+          "html": 6247,
           "js": 123971,
           "css": 4656,
           "files": 23,
-          "gzipped": 52351
+          "gzipped": 52352
         },
         {
           "page": "momo/log/index.html",
-          "html": 35165,
-          "js": 216504,
+          "html": 35163,
+          "js": 217100,
           "css": 4408,
           "files": 21,
-          "gzipped": 93359
+          "gzipped": 93570
         },
         {
           "page": "pereda/index.html",
-          "html": 9827,
+          "html": 19894,
           "js": 124554,
           "css": 8012,
           "files": 22,
-          "gzipped": 53574
+          "gzipped": 54879
         }
       ]
     }
   },
   "medians": {
-    "buildMsDefault": 4361.573377000001,
-    "buildMsZero": 3892.406648000001
+    "buildMsDefault": 4379.600178000001,
+    "buildMsZero": 3876.8265869999996
   }
 }

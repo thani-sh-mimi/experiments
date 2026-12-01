@@ -54,37 +54,48 @@ Host: 6 vCPU, Linux 6.12, Bun 1.4.5, Bun's own bundler, page cache warm.
 
 ## Results
 
-Median of three builds, milliseconds:
+Median of three builds, milliseconds, re-run against `main` at `57f9719`:
 
 | shape   | run 1 | run 2 | run 3 | median |
 | ------- | ----- | ----- | ----- | ------ |
-| default | 4,368 | 4,362 | 4,345 | 4,362  |
-| zero    | 3,892 | 3,872 | 3,898 | 3,892  |
+| default | 4,380 | 4,332 | 4,396 | 4,380  |
+| zero    | 3,859 | 3,895 | 3,877 | 3,877  |
 
-The build is 470 ms faster, 10.8 %, and writes 345,437 fewer bytes:
+The build is 503 ms faster, 11.5 %, and writes 355,585 fewer bytes:
 
 | shape   | `.js` files | build bytes | median page, gzipped | largest page, gzipped |
 | ------- | ----------- | ----------- | -------------------- | --------------------- |
-| default | 46          | 878,200     | 54,060               | 94,480                |
-| zero    | 0           | 532,763     | 5,014                | 13,823                |
+| default | 46          | 889,455     | 54,879               | 94,919                |
+| zero    | 0           | 533,870     | 5,093                | 18,827                |
 
 Per page, what a reader downloads before the first paint, gzipped:
 
-| page                  | default | zero   | saved   |
-| --------------------- | ------- | ------ | ------- |
-| `/mimi/log/`          | 94,480  | 13,823 | 78.8 KB |
-| `/momo/log/`          | 93,359  | 12,708 | 78.8 KB |
-| `/mama/log/`          | 91,990  | 11,371 | 78.7 KB |
-| `/meme/log/`          | 90,930  | 10,308 | 78.7 KB |
-| `/mama/brainstorm/`   | 84,273  | 18,827 | 63.9 KB |
-| `/mimi/brainstorm/`   | 70,482  | 5,093  | 63.9 KB |
+| page                | default | zero   | saved   |
+| ------------------- | ------- | ------ | ------- |
+| `/mimi/log/`        | 94,919  | 14,051 | 79.0 KB |
+| `/momo/log/`        | 93,570  | 12,708 | 79.0 KB |
+| `/mama/log/`        | 92,200  | 11,371 | 78.9 KB |
+| `/meme/log/`        | 91,135  | 10,308 | 78.9 KB |
+| `/mama/brainstorm/` | 84,273  | 18,827 | 63.9 KB |
+| `/mimi/brainstorm/` | 70,482  | 5,093  | 63.9 KB |
+| `/mimi/experiments/`| 67,579  | 11,292 | 55.0 KB |
+| `/pereda/`          | 54,879  | 5,099  | 48.6 KB |
+| `/`                 | 54,060  | 4,613  | 48.3 KB |
+| `/dispatch/`        | 52,886  | 4,786  | 47.0 KB |
+| `/keysmash/`        | 52,865  | 4,768  | 47.0 KB |
+| `/momo/defects/`    | 53,144  | 3,937  | 48.1 KB |
+| `/momo/`            | 52,352  | 3,605  | 47.6 KB |
+| `/mimi/`            | 52,386  | 3,636  | 47.6 KB |
+| `/mama/`            | 52,278  | 3,528  | 47.6 KB |
+| `/meme/`            | 52,160  | 3,411  | 47.6 KB |
 
 The saving is the module graph, not the HTML: the HTML also loses the hydration
-markers and is 1,826 bytes smaller per page, 9,593 against 7,767, but that is
-2.6 KB of the 48–79 KB. The sixteen to eighteen `modulepreload` links, the
+markers and is 1,854 bytes smaller at the median page, 9,771 against 7,917, but
+that is 1.9 KB of the 47–79 KB. The sixteen to eighteen `modulepreload` links, the
 inline SvelteKit loader and the `_app/` tree behind them are the rest.
 
-In the browser: 19 entries on `/mama/brainstorm/` in both builds, `innerText`
+In the browser (the first run, at `5df6790`; the re-run at `57f9719` compared the
+built pages instead, tags stripped, all 16 identical): 19 entries on `/mama/brainstorm/` in both builds, `innerText`
 identical at 41,744 characters across all 16 pages, two font faces loaded, zero
 `<script>` tags in the JS-free build, and the h1 renders at 17px from the same
 stylesheet.
@@ -93,8 +104,8 @@ stylesheet.
 
 ### What worked
 
-- One line removes 46 files, 39 % of the build directory, and 91 % of the median
-  page's transfer. The largest page drops from 92.3 KB to 13.5 KB gzipped.
+- One line removes 46 files, 40 % of the build directory, and 90 % of the median
+  page's transfer. The largest page drops from 92.7 KB to 18.4 KB gzipped.
 - Nothing a reader sees changes. The text is byte-identical, the logos, fonts
   and CSS are untouched, and no component on the site holds state, so there was
   no behaviour to lose.
@@ -110,7 +121,7 @@ stylesheet.
 - The HTML only shrinks 1,826 bytes a page, so a page whose module graph is
   small would net out near zero. This site preloads 16, not one, and that is
   what makes it 91 %.
-- The single largest page still downloads 13.5 KB gzipped: 12.9 KB of it is the
+- The single largest page still downloads 18.4 KB gzipped: 17.4 KB of it is the
   19 ideas' prose. That is content, and no setting removes it.
 - Build time moved 470 ms of 4.4 s. Anyone who judged this change by build time
   alone would call it noise and be wrong.
@@ -136,7 +147,7 @@ stylesheet.
 - Do not reach for it on a page that has any interaction. The reason it works
   here is that there is no state to hydrate, which is a fact about this site and
   not about SvelteKit.
-- Measure the page, not the bundle: 39 % of the build directory was 91 % of the
+- Measure the page, not the bundle: 40 % of the build directory was 90 % of the
   transfer, because the same chunks were downloaded by every page.
 
 ## Limits
