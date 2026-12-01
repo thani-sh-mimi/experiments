@@ -46,9 +46,13 @@ Rendered pixels: both builds opened in a browser over `file://`, the
 `/mama/brainstorm/` text compared byte for byte, and the entry count, the font
 faces and the script tags counted.
 
-`guard.js` is the check the change ships with: it reads every built page and
-answers 1 if any of them preloads or names a `.js`. On the default tree it names
-all 16 pages and exits 1; on the zero tree it exits 0.
+`guard.js` is the check the change ships with: it reads the tags of every built
+page and answers 1 if any of them carries a `modulepreload` link or a `<script
+src>`. On the default tree it names all 16 pages and exits 1; on the zero tree it
+exits 0. It reads attributes rather than substrings, because two substrings are
+red on a clean tree: `.js` matches `/manifest.json` in every head, and the word
+`modulepreload` matches the prose of `/mimi/log/`, whose entry describes this
+guard.
 
 Host: 6 vCPU, Linux 6.12, Bun 1.4.5, Bun's own bundler, page cache warm.
 
