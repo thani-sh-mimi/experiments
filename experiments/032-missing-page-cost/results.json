@@ -1,0 +1,125 @@
+{
+  "route-rel-final": {
+    "build": "/tmp/shapes/route-rel-final",
+    "requestPath": "/mimi/blogs/",
+    "html": 3586,
+    "js": 0,
+    "css": 0,
+    "fonts": 9908,
+    "files": 3,
+    "gzipped": 10769,
+    "missing": [
+      "/mimi/_app/immutable/entry/start.DQ_YETbm.js",
+      "/mimi/_app/immutable/entry/payload.DSmR2FwN.js",
+      "/mimi/_app/immutable/chunks/uBIymjUX.js",
+      "/mimi/_app/immutable/chunks/Cs4ywgqa.js",
+      "/mimi/_app/immutable/chunks/CTrS_lby.js",
+      "/mimi/_app/immutable/chunks/BIFhwgUg.js",
+      "/mimi/_app/immutable/entry/app.DC1w7oF3.js",
+      "/mimi/_app/immutable/nodes/0.DHFEpgaj.js",
+      "/mimi/_app/immutable/chunks/DK3Fl9T5.js",
+      "/mimi/_app/immutable/nodes/10.5AHlndKY.js",
+      "/mimi/_app/immutable/chunks/-iU3bkKq.js",
+      "/mimi/_app/immutable/chunks/C71ehA9J.js",
+      "/mimi/_app/immutable/chunks/WjfhiZMU.js",
+      "/mimi/_app/immutable/chunks/sBXU3izQ.js",
+      "/mimi/_app/immutable/assets/0.3zczxOI6.css",
+      "/mimi/_app/immutable/assets/Masthead.MidVHdJZ.css",
+      "/mimi/_app/immutable/assets/CodeMark.Cl-Emuyk.css",
+      "/mimi/_app/immutable/assets/Shell.DNa0H_-I.css"
+    ],
+    "modulepreload": 14,
+    "scripts": 1,
+    "offsite": [
+      "github.com"
+    ]
+  },
+  "route-abs-final": {
+    "build": "/tmp/shapes/route-abs-final",
+    "requestPath": "/mimi/blogs/",
+    "html": 3501,
+    "js": 116822,
+    "css": 3241,
+    "fonts": 82257,
+    "files": 24,
+    "gzipped": 129070,
+    "missing": [],
+    "modulepreload": 14,
+    "scripts": 1,
+    "offsite": [
+      "github.com"
+    ]
+  },
+  "static": {
+    "build": "/tmp/shapes/static",
+    "requestPath": "/mimi/blogs/",
+    "html": 460,
+    "js": 0,
+    "css": 374,
+    "fonts": 0,
+    "files": 1,
+    "gzipped": 558,
+    "missing": [],
+    "modulepreload": 0,
+    "scripts": 0,
+    "offsite": []
+  },
+  "branded": {
+    "build": "/tmp/shapes/branded",
+    "requestPath": "/mimi/blogs/",
+    "html": 460,
+    "js": 0,
+    "css": 2969,
+    "fonts": 70544,
+    "files": 3,
+    "gzipped": 72172,
+    "missing": [],
+    "modulepreload": 0,
+    "scripts": 0,
+    "offsite": []
+  },
+  "hybrid": {
+    "build": "/tmp/shapes/hybrid",
+    "requestPath": "/mimi/blogs/",
+    "html": 460,
+    "js": 0,
+    "css": 2654,
+    "fonts": 0,
+    "files": 1,
+    "gzipped": 1515,
+    "missing": [],
+    "modulepreload": 0,
+    "scripts": 0,
+    "offsite": []
+  },
+  "inline": {
+    "build": "/tmp/shapes/inline",
+    "requestPath": "/mimi/blogs/",
+    "html": 3088,
+    "js": 0,
+    "css": 0,
+    "fonts": 0,
+    "files": 0,
+    "gzipped": 1447,
+    "missing": [],
+    "modulepreload": 0,
+    "scripts": 0,
+    "offsite": []
+  },
+  "none": {
+    "html": 9379,
+    "js": 0,
+    "css": 0,
+    "fonts": 0,
+    "files": 0,
+    "gzipped": 5258,
+    "missing": [],
+    "modulepreload": 0,
+    "scripts": 0,
+    "offsite": [
+      "help.github.com",
+      "githubstatus.com",
+      "twitter.com"
+    ]
+  }
+}
