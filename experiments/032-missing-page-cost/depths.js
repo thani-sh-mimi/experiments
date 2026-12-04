@@ -1,10 +1,12 @@
 // Does the 404 page's own CSS and JavaScript resolve from a path nobody wrote?
 //
-// GitHub Pages serves the same `404.html` at every depth: `/a/x/`, `/a/b/x/`,
-// `/a/b/c/x/`. A URL that starts with `/` resolves to the same file everywhere;
-// a relative one resolves against the directory the reader asked for, so it is
-// correct at one depth and broken at every other. This resolves each URL the
-// way a browser does and checks the file exists in the build.
+// GitHub Pages serves the same `404.html` at every depth: `/x/`, `/a/x/`,
+// `/a/b/x/`, `/a/b/c/x/`. A URL that starts with `/` resolves to the same file
+// everywhere; a relative one resolves against the directory the reader asked
+// for, so it is correct at one depth and broken at every other. Depth 1 is in
+// the list because the six deleted routes are all one deep: omitting it would
+// report the shape as broken everywhere when it is correct at exactly the
+// depth a real stale link lands on.
 //
 // Run: bun depths.js <build dir> [request path]
 
@@ -20,7 +22,7 @@ const refs = [...html.matchAll(/(?:src|href)="([^"#]+)"/g)]
   .map((m) => m[1])
   .filter((ref) => /\.(js|css|woff2?)$/.test(ref));
 
-const depths = ["/a/x/", "/a/b/x/", "/a/b/c/x/"];
+const depths = ["/x/", "/a/x/", "/a/b/x/", "/a/b/c/x/"];
 
 const table = depths.map((depth) => {
   const resolved = refs.map((ref) => ({

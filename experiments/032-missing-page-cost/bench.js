@@ -119,7 +119,7 @@ function buildOnce() {
 }
 
 /** Every file the page loads: the HTML, then each `.js`, `.css` and font it names. */
-function cost(htmlPath) {
+function cost(htmlPath, requestPath = "/x/") {
   const html = readFileSync(htmlPath);
   const text = html.toString();
   const refs = new Set(
@@ -130,8 +130,15 @@ function cost(htmlPath) {
   let fonts = 0;
   let gzipped = gz(html);
   let missing = 0;
+  // Resolve the way a browser does, from the path the reader asked for. Reading
+  // a relative ref off the file's own directory instead puts every ref one level
+  // too high and reports a page that resolves as broken.
+  const local = (ref) => {
+    const at = new URL(ref, `https://aivara.se${requestPath}`).pathname;
+    return join(build, at);
+  };
   for (const ref of refs) {
-    const file = ref.startsWith("/") ? join(build, ref) : join(htmlPath, "..", ref);
+    const file = local(ref);
     if (!existsSync(file)) {
       missing += 1;
       continue;
@@ -178,7 +185,9 @@ function shapeRoute(relative) {
   if (!relative) useRelative(false);
   const ms = buildOnce();
   cpSync(join(build, "404/index.html"), join(build, "404.html"));
-  return { ms, ...cost(join(build, "404.html")) };
+  // Depth 2: the shape is measured where it is served to a reader who mistyped
+  // two levels down, and depth 1 is reported separately by depths.js.
+  return { ms, ...cost(join(build, "404.html"), "/a/x/") };
 }
 
 function shapeStatic() {
@@ -186,7 +195,7 @@ function shapeStatic() {
   writeFileSync(join(repo, "static/404.css"), STATIC_CSS);
   const ms = buildOnce();
   // adapter-static writes `static/` through to `build/`, so 404.html is already there.
-  return { ms, ...cost(join(build, "404.html")) };
+  return { ms, ...cost(join(build, "404.html"), "/a/x/") };
 }
 
 /** The same hand-written page, but wearing the site's own stylesheet and fonts. */
@@ -195,7 +204,7 @@ function shapeBranded() {
   writeFileSync(staticPage, BRANDED_PAGE);
   writeFileSync(join(repo, "static/404.css"), app + BRANDED_CSS_TAIL);
   const ms = buildOnce();
-  return { ms, ...cost(join(build, "404.html")) };
+  return { ms, ...cost(join(build, "404.html"), "/a/x/") };
 }
 
 /** What GitHub Pages serves today: its own page, fetched from the live host. */
@@ -231,11 +240,14 @@ for (let i = 0; i < runs; i += 1) {
   ]) {
     reset();
     const one = run();
+    // The same shape at depth 1, where the six deleted routes actually land.
+    one.depth1 = cost(join(build, "404.html"), "/x/");
     results.shapes[name] ??= { ms: [], gzipped: [], html: [] };
     results.shapes[name].ms.push(Math.round(one.ms));
     results.shapes[name].gzipped.push(one.gzipped);
     results.shapes[name].html.push(one.html);
     results.shapes[name].last = one;
+    results.shapes[name].depth1 = one.depth1;
   }
 }
 for (const [name, one] of Object.entries(results.shapes)) {

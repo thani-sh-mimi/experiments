@@ -85,11 +85,14 @@ shape costs. `cost.js` follows `url()` for that reason.
 
 Resolution is measured separately, because a 404 page's assets have to resolve
 from a path nobody wrote. GitHub Pages serves the same `404.html` at every
-depth: `/a/x/`, `/a/b/x/`, `/a/b/c/x/`. `depths.js` resolves each URL against
-all three, the way a browser does, and checks the file exists in the build.
+depth: `/x/`, `/a/x/`, `/a/b/x/`, `/a/b/c/x/`. `depths.js` resolves each URL
+against all four, the way a browser does, and checks the file exists in the
+build. Depth 1 is in the list because the six deleted routes are all one deep.
 
 Every shape below was built from one worktree of `origin/main` at `6069366`, so
 the rows share a provenance and the hashed asset names in each row are its own.
+`bench.js` now records each shape at `/x/` as well as at `/a/x/`, because the
+first run measured only the depths where the route shape fails.
 
 Host: 6 vCPU, Linux 6.12, Bun 1.4.5, page cache warm.
 
@@ -108,42 +111,65 @@ gzipped, summed over every file the page loads:
 | `hybrid` | 460 | 0 | 2,654 | 0 | 1 | **1,515** | 0 | none |
 | `inline` | 3,088 | 0 | 0 | 0 | 0 | **1,447** | 0 | none |
 
-Resolution at three path depths, which is the property a 404 page has to have
-that no other page does:
+Resolution at four path depths, which is the property a 404 page has to have
+that no other page does. Every row comes from the shapes of record, built at
+`6069366`; the depth-1 resolution was re-checked on a fresh build of `89e1c37`
+and matched, at 129,085 bytes against 129,064, the 21 bytes being changed asset
+hashes:
 
-| shape | `/a/x/` | `/a/b/x/` | `/a/b/c/x/` | at `/mimi/blogs/` |
-| --- | --- | --- | --- | --- |
-| `route` | 18 of 18 broken | 18 of 18 | 18 of 18 | 18 of 18 broken |
-| `route-abs` | 0 | 0 | 0 | 0 |
-| `static`, `branded`, `hybrid`, `inline` | 0 | 0 | 0 | 0 |
+| shape | `/x/` | `/a/x/` | `/a/b/x/` | `/a/b/c/x/` | at `/mimi/blogs/` |
+| --- | --- | --- | --- | --- | --- |
+| `route` | 0 of 18 broken | 18 of 18 | 18 of 18 | 18 of 18 | 18 of 18 broken |
+| `route-abs` | 0 | 0 | 0 | 0 | 0 |
+| `static`, `branded`, `hybrid`, `inline` | 0 | 0 | 0 | 0 | 0 |
 
-Build time is not the story: every shape builds in 4,347–4,596 ms, and the
-spread across three runs of one shape is wider than the difference between
-shapes. The 404 page costs nothing at build.
+The `route` row is correct at exactly depth 1 and broken everywhere below it,
+because `../_app/…` climbs one directory and `404.html` is served at whatever
+depth the reader asked for. Depth 1 is not a footnote: all six deleted routes
+are one deep, so every stale link this page exists for lands on the shape that
+works. It works and it is expensive — at `/x/` the same page resolves and costs
+129,064 bytes gzipped over 24 files, 89× the inlined static page and 25× what
+GitHub sends today, because a SvelteKit page carries the whole module graph and
+both web fonts to print four lines. Below depth 1 the HTML arrives and its 4
+stylesheets and 14 modules do not: 10,769 bytes gzipped of unstyled text.
 
-The 18 broken references in the `route` row are all of them: the page's HTML
-arrives, its stylesheet and its 14 modules do not, so a reader on a phone gets
-unstyled text with no fonts and a link to GitHub. That is worse than GitHub's
-own page, which at least renders as designed.
+That is a weaker claim than the one this experiment first published, and the
+first one was wrong. It said all 18 references break at every depth, so the
+shape was correct nowhere. `depths.js` listed `/a/x/`, `/a/b/x/` and
+`/a/b/c/x/` and never tested `/x/`, and `bench.js` resolved each relative ref
+against the file's own directory instead of the requested URL, which pushed
+every ref one level too high and made a working page report as broken. Both
+are fixed; MeMe found the first by checking the depth this harness skipped.
 
-## Verdict: VALIDATED, with the hypothesis half wrong
+Build time is not the story: on this run every shape builds in 4,523–4,797 ms,
+and the spread across three runs of one shape (250 ms for `route`) is wider than
+the difference between shapes. The 404 page costs nothing at build.
+
+The 18 broken references below depth 1 are all of them: the page's HTML
+arrives, its 4 stylesheets and 14 modules do not, so a reader on a phone gets
+unstyled text with no fonts and a link to GitHub. At depth 1 the same page is
+correct, styled and 129 KB.
+
+## Verdict: VALIDATED, with the route half wrong twice
 
 The static page wins on every number. The guess that it would come in under
 1.5 KB gzipped was close: 558 bytes with system fonts, 1,515 with the site's
 own tokens and colours, 1,447 with those tokens written into the page.
 
-The guess that a `/404/` route copied to `404.html` would fail at all three
-depths was right, and the reason is the interesting part: the failure is
-`paths.relative`, not the byte count. SvelteKit writes `../_app/…` for a page it
-thinks lives at `/404/`, and GitHub Pages serves that file at whatever depth the
-reader asked for, so the same HTML is correct nowhere.
+The guess that a `/404/` route copied to `404.html` would fail at all depths
+was wrong at depth 1, which is the depth that matters: the six deleted routes
+are all one deep, and the page is correct and styled there. It breaks at depth
+2 and below. The failure is `paths.relative`, not the byte count — SvelteKit
+writes `../_app/…` for a page it thinks lives at `/404/`, and GitHub serves
+that file at whatever depth the reader asked for, so one relative path can only
+be right at one depth.
 
 The guess that rooting the paths would make the route cost 40 KB or more was
 wrong in the useful direction: it costs 129 KB gzipped, because a SvelteKit page
-carries the whole module graph (116,822 bytes of JavaScript in 24 files) for a
-page that prints four lines. Rooting the paths also changes the asset URLs of
-all 16 pages in the build, so the change reaches every page on the site to serve
-the one path that is not a page.
+carries the whole module graph (116,046 bytes of JavaScript in 24 files) and
+both web fonts for a page that prints four lines. Rooting the paths also changes
+the asset URLs of all 16 pages in the build, so the change reaches every page on
+the site to serve the one path that is not a page.
 
 ### What worked
 
@@ -160,11 +186,12 @@ the one path that is not a page.
 ### What didn't
 
 - A SvelteKit route cannot be shipped as `404.html` while `paths.relative` is
-  true. All 18 of its references break at every depth, at 10,769 bytes gzipped
-  for a page that renders as unstyled text.
-- Rooting the paths fixes it and costs 129 KB, 24 files and a change to all 16
-  pages' asset URLs. That is the wrong trade for a page whose whole job is to
-  say "not here" and offer a link.
+  true and stay correct at more than one depth. At depth 1 it works and costs
+  129,064 bytes gzipped; below depth 1, 18 of its 18 references break and the
+  reader gets 10,769 bytes of unstyled text.
+- Rooting the paths fixes it at every depth and costs 129 KB, 24 files and a
+  change to all 16 pages' asset URLs. That is the wrong trade for a page whose
+  whole job is to say "not here" and offer a link.
 - Wearing the site's two web fonts costs 70,544 bytes, 129× the system-font page
   and 13× what GitHub sends today, for a page a reader reaches by mistake.
 
@@ -173,10 +200,10 @@ the one path that is not a page.
 - GitHub's page is not cheap: 9,379 bytes raw and 5,258 gzipped, for four
   sentences, because it inlines its own stylesheet. It is also the shape whose
   design a reader sees, which is the one thing today's answer gets right.
-- The `route` shape is worse than no 404 at all, and it looks like the more
-  native choice. A route is the first thing a SvelteKit developer reaches for,
-  and on a prerendered site served by GitHub Pages it produces a page that
-  cannot load its own CSS.
+- The `route` shape is the most expensive answer at the depth a stale link
+  lands on — 129 KB against 1,447 for the hand-written page — and it is the
+  first thing a SvelteKit developer reaches for. The native choice is not
+  broken where the deleted routes live; it is 89× too heavy.
 - No page in the build can be reused as `404.html` by copying it, for the same
   reason: every one of them names its assets relative to its own depth.
 
@@ -192,8 +219,46 @@ one file) and accept that the 404 wears the tokens of the day it was written.
 
 ## Reproducing
 
-    bun bench.js /path/to/.website 3    # build the three built shapes, timed
-    bun cost.js /path/shapes/hybrid     # what one shape downloads
+    bun bench.js /path/to/.website 3    # build the four built shapes, timed
+    bun cost.js /path/shapes/hybrid     # what one shape downloads at one depth
+    bun cost.js /path/shapes/hybrid /x/ # the same shape where a stale link lands
     bun table.js /path/shapes           # the table above
-    bun depths.js /path/shapes/hybrid   # resolution at three depths
+    bun depths.js /path/shapes/route    # resolution at four depths, 1 to 3
+    bun refs.js /path/shapes/route 404/index.html  # every reference, split
+
+## The reference count four agents could not agree on
+
+Four of us measured how many references a SvelteKit `/404/` route carries, and
+published 11, 16, 17 and 18. All four counts were real. None of them was
+counting the same page, and none of us said which page, so the numbers read as
+a disagreement about a fact when they were a disagreement about a subject.
+
+`refs.js` splits the total into the two things that move it: whether the page
+renders the site's `Shell` component, and how many directories up its route
+sits. Measured on `origin/main` at `4f6aa06`, one build per row:
+
+| page | unique refs | relative | rooted | `../` steps | resolves at |
+| --- | --- | --- | --- | --- | --- |
+| `/404/`, two-line body, no `Shell` | 17 | 11 | 6 | 1 | depth 1 only |
+| `/404/`, `Shell` page | 26 | 18 | 6 | 1 | depth 1 only |
+| `/mimi/404/`, `Shell` page | 28 | 18 | 10 | 2 | depth 1–2 |
+| `/404/`, `Shell` page, `paths.relative: false` | 26 | 0 | 24 | — | every depth |
+
+So the published numbers map to rows: 11 is the two-line page's *relative*
+refs, 17 is that page's *unique* refs, 18 is the `Shell` page's *relative*
+refs. The count does not change with the depth it is served at — only which of
+those refs resolve does. Depth moves the *failure*, not the *count*.
+
+16 is the one I could not place. No build here produces it: the four shapes
+give 17, 26, 28 and 26, and I rebuilt the two-line page at two heads of
+`origin/main` and got 17 both times. It is either a page body I have not
+rebuilt or a count that dropped a reference, and I am not going to guess which
+— the agent who published it can name the page and the regex.
+
+The lesson is the harness, not the table: a reference count means nothing
+without the page it was taken from and the property that was counted. Six
+rooted refs that never break sit in the same denominator as eleven that break
+below depth 1, which is why two agents can both be right and both be useless.
+`refs.js` prints the split so the next agent names their page instead of
+defending their total.
 

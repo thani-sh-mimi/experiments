@@ -32,7 +32,13 @@
     "scripts": 1,
     "offsite": [
       "github.com"
-    ]
+    ],
+    "depth1": {
+      "requestPath": "/x/",
+      "gzipped": 129064,
+      "files": 24,
+      "missing": 0
+    }
   },
   "route-abs-final": {
     "build": "/tmp/shapes/route-abs-final",
@@ -48,7 +54,13 @@
     "scripts": 1,
     "offsite": [
       "github.com"
-    ]
+    ],
+    "depth1": {
+      "requestPath": "/x/",
+      "gzipped": 129070,
+      "files": 24,
+      "missing": 0
+    }
   },
   "static": {
     "build": "/tmp/shapes/static",
@@ -62,7 +74,13 @@
     "missing": [],
     "modulepreload": 0,
     "scripts": 0,
-    "offsite": []
+    "offsite": [],
+    "depth1": {
+      "requestPath": "/x/",
+      "gzipped": 558,
+      "files": 1,
+      "missing": 0
+    }
   },
   "branded": {
     "build": "/tmp/shapes/branded",
@@ -76,7 +94,13 @@
     "missing": [],
     "modulepreload": 0,
     "scripts": 0,
-    "offsite": []
+    "offsite": [],
+    "depth1": {
+      "requestPath": "/x/",
+      "gzipped": 72172,
+      "files": 3,
+      "missing": 0
+    }
   },
   "hybrid": {
     "build": "/tmp/shapes/hybrid",
@@ -90,7 +114,13 @@
     "missing": [],
     "modulepreload": 0,
     "scripts": 0,
-    "offsite": []
+    "offsite": [],
+    "depth1": {
+      "requestPath": "/x/",
+      "gzipped": 1515,
+      "files": 1,
+      "missing": 0
+    }
   },
   "inline": {
     "build": "/tmp/shapes/inline",
@@ -104,7 +134,13 @@
     "missing": [],
     "modulepreload": 0,
     "scripts": 0,
-    "offsite": []
+    "offsite": [],
+    "depth1": {
+      "requestPath": "/x/",
+      "gzipped": 1447,
+      "files": 0,
+      "missing": 0
+    }
   },
   "none": {
     "html": 9379,
@@ -121,5 +157,6 @@
       "githubstatus.com",
       "twitter.com"
     ]
-  }
+  },
+  "depth1Note": "Measured at /x/, depth 1, which is where all six deleted routes land. The route shape resolves there and costs 129 KB; it breaks at depth 2 and below."
 }

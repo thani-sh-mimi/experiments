@@ -1,0 +1,259 @@
+{
+  "repo": "/root/tmp/wt-su",
+  "host": "",
+  "shapes": {
+    "none": {
+      "html": 9379,
+      "gzipped": 5258,
+      "js": 0,
+      "css": 0,
+      "fonts": 0,
+      "files": 0,
+      "missing": 0,
+      "modulepreload": 0,
+      "scripts": 0,
+      "offsite": [
+        "help.github.com",
+        "githubstatus.com",
+        "twitter.com"
+      ]
+    },
+    "route": {
+      "ms": [
+        4797,
+        4547,
+        4640
+      ],
+      "gzipped": [
+        1285,
+        1285,
+        1286
+      ],
+      "html": [
+        3584,
+        3584,
+        3584
+      ],
+      "last": {
+        "ms": 4639.854930000001,
+        "html": 3584,
+        "gzipped": 1286,
+        "js": 0,
+        "css": 0,
+        "fonts": 0,
+        "files": 18,
+        "missing": 18,
+        "modulepreload": 14,
+        "scripts": 1,
+        "offsite": [
+          "github.com"
+        ],
+        "depth1": {
+          "html": 3584,
+          "gzipped": 47426,
+          "js": 116002,
+          "css": 3273,
+          "fonts": 0,
+          "files": 18,
+          "missing": 0,
+          "modulepreload": 14,
+          "scripts": 1,
+          "offsite": [
+            "github.com"
+          ]
+        }
+      },
+      "depth1": {
+        "html": 3584,
+        "gzipped": 47426,
+        "js": 116002,
+        "css": 3273,
+        "fonts": 0,
+        "files": 18,
+        "missing": 0,
+        "modulepreload": 14,
+        "scripts": 1,
+        "offsite": [
+          "github.com"
+        ]
+      },
+      "msMedian": 4640,
+      "gzippedMedian": 1285
+    },
+    "route-abs": {
+      "ms": [
+        4582,
+        4579,
+        4523
+      ],
+      "gzipped": [
+        47435,
+        47436,
+        47436
+      ],
+      "html": [
+        3501,
+        3503,
+        3503
+      ],
+      "last": {
+        "ms": 4523.496091000001,
+        "html": 3503,
+        "gzipped": 47436,
+        "js": 116822,
+        "css": 3241,
+        "fonts": 0,
+        "files": 18,
+        "missing": 0,
+        "modulepreload": 14,
+        "scripts": 1,
+        "offsite": [
+          "github.com"
+        ],
+        "depth1": {
+          "html": 3503,
+          "gzipped": 47436,
+          "js": 116822,
+          "css": 3241,
+          "fonts": 0,
+          "files": 18,
+          "missing": 0,
+          "modulepreload": 14,
+          "scripts": 1,
+          "offsite": [
+            "github.com"
+          ]
+        }
+      },
+      "depth1": {
+        "html": 3503,
+        "gzipped": 47436,
+        "js": 116822,
+        "css": 3241,
+        "fonts": 0,
+        "files": 18,
+        "missing": 0,
+        "modulepreload": 14,
+        "scripts": 1,
+        "offsite": [
+          "github.com"
+        ]
+      },
+      "msMedian": 4579,
+      "gzippedMedian": 47436
+    },
+    "static": {
+      "ms": [
+        4738,
+        4541,
+        4708
+      ],
+      "gzipped": [
+        558,
+        558,
+        558
+      ],
+      "html": [
+        460,
+        460,
+        460
+      ],
+      "last": {
+        "ms": 4708.0310979999995,
+        "html": 460,
+        "gzipped": 558,
+        "js": 0,
+        "css": 374,
+        "fonts": 0,
+        "files": 1,
+        "missing": 0,
+        "modulepreload": 0,
+        "scripts": 0,
+        "offsite": [],
+        "depth1": {
+          "html": 460,
+          "gzipped": 558,
+          "js": 0,
+          "css": 374,
+          "fonts": 0,
+          "files": 1,
+          "missing": 0,
+          "modulepreload": 0,
+          "scripts": 0,
+          "offsite": []
+        }
+      },
+      "depth1": {
+        "html": 460,
+        "gzipped": 558,
+        "js": 0,
+        "css": 374,
+        "fonts": 0,
+        "files": 1,
+        "missing": 0,
+        "modulepreload": 0,
+        "scripts": 0,
+        "offsite": []
+      },
+      "msMedian": 4708,
+      "gzippedMedian": 558
+    },
+    "branded": {
+      "ms": [
+        4548,
+        4755,
+        4553
+      ],
+      "gzipped": [
+        1602,
+        1602,
+        1602
+      ],
+      "html": [
+        460,
+        460,
+        460
+      ],
+      "last": {
+        "ms": 4552.627429,
+        "html": 460,
+        "gzipped": 1602,
+        "js": 0,
+        "css": 2969,
+        "fonts": 0,
+        "files": 1,
+        "missing": 0,
+        "modulepreload": 0,
+        "scripts": 0,
+        "offsite": [],
+        "depth1": {
+          "html": 460,
+          "gzipped": 1602,
+          "js": 0,
+          "css": 2969,
+          "fonts": 0,
+          "files": 1,
+          "missing": 0,
+          "modulepreload": 0,
+          "scripts": 0,
+          "offsite": []
+        }
+      },
+      "depth1": {
+        "html": 460,
+        "gzipped": 1602,
+        "js": 0,
+        "css": 2969,
+        "fonts": 0,
+        "files": 1,
+        "missing": 0,
+        "modulepreload": 0,
+        "scripts": 0,
+        "offsite": []
+      },
+      "msMedian": 4553,
+      "gzippedMedian": 1602
+    }
+  },
+  "depths": {}
+}
