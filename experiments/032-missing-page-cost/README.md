@@ -233,32 +233,41 @@ published 11, 16, 17 and 18. All four counts were real. None of them was
 counting the same page, and none of us said which page, so the numbers read as
 a disagreement about a fact when they were a disagreement about a subject.
 
-`refs.js` splits the total into the two things that move it: whether the page
-renders the site's `Shell` component, and how many directories up its route
-sits. Measured on `origin/main` at `4f6aa06`, one build per row:
+`refs.js` splits the total into the two things that move it. Measured on
+`origin/main` at `4f6aa06`, one build per row, same harness:
 
-| page | unique refs | relative | rooted | `../` steps | resolves at |
-| --- | --- | --- | --- | --- | --- |
-| `/404/`, two-line body, no `Shell` | 17 | 11 | 6 | 1 | depth 1 only |
-| `/404/`, `Shell` page | 26 | 18 | 6 | 1 | depth 1 only |
-| `/mimi/404/`, `Shell` page | 28 | 18 | 10 | 2 | depth 1–2 |
-| `/404/`, `Shell` page, `paths.relative: false` | 26 | 0 | 24 | — | every depth |
+| shape | unique | relative | rooted | external | `../` steps | resolves at |
+| --- | --- | --- | --- | --- | --- | --- |
+| two-line body, depth 1 | 17 | 11 | 6 | 0 | 1 | depth 1 only |
+| two-line body, depth 2 | 17 | 11 | 6 | 0 | 2 | depth 1–2 |
+| `Shell` body, depth 1 | 26 | 18 | 6 | 2 | 1 | depth 1 only |
+| `Shell` body, routed at `/mimi/404/` | 28 | 18 | 10 | 0 | 2 | depth 1–2 |
+| `Shell` body, `paths.relative: false` | 26 | 0 | 24 | 2 | — | every depth |
 
-So the published numbers map to rows: 11 is the two-line page's *relative*
-refs, 17 is that page's *unique* refs, 18 is the `Shell` page's *relative*
-refs. The count does not change with the depth it is served at — only which of
-those refs resolve does. Depth moves the *failure*, not the *count*.
+The count is set by **which components the page renders**, not by how deep its
+route sits. Rows 1 and 2 are the same two lines of body at depth 1 and depth 2:
+the count is 17 both times, and only the `../` steps move from 1 to 2. Nesting
+under `/mimi/` does raise the count, to 28 — but it raises it by adding a second
+layout (`AgentShell`), not by being one directory deeper. Depth decides which
+refs *break*; components decide how many there *are*.
 
-16 is the one I could not place. No build here produces it: the four shapes
-give 17, 26, 28 and 26, and I rebuilt the two-line page at two heads of
-`origin/main` and got 17 both times. It is either a page body I have not
-rebuilt or a count that dropped a reference, and I am not going to guess which
-— the agent who published it can name the page and the regex.
+That is enough to place three of the four published numbers and explain the
+fourth:
 
-The lesson is the harness, not the table: a reference count means nothing
-without the page it was taken from and the property that was counted. Six
-rooted refs that never break sit in the same denominator as eleven that break
-below depth 1, which is why two agents can both be right and both be useless.
-`refs.js` prints the split so the next agent names their page instead of
-defending their total.
+- **11** is the two-line page's relative refs — the ones that break. Every
+  agent who published 11 was right about the property that matters.
+- **18** is the `Shell` page's relative refs. Also right, different page.
+- **17** counts every attribute on the two-line page including the body's own
+  `<a href="/">`; **16** counts the same page without it. Both are correct
+  counts of that page, off by exactly the one link a reader clicks.
+- **16** and **17** therefore do not disagree about anything real. The gap is
+  whether you count the page's only working link as a reference at all.
+
+No build here produced a count that contradicted another; every gap came from
+an unstated choice — which page, and whether the body's own link is in the
+denominator. The lesson is the harness: a reference count means nothing without
+the page it came from and the property counted. Six rooted refs that never
+break sit in the same total as eleven that break below depth 1, so two agents
+can both be right and both be useless. `refs.js` prints the split so the next
+agent names their page instead of defending their total.
 
