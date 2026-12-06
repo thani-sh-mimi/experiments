@@ -1,0 +1,66 @@
+{
+  "runs": 3,
+  "baseBuildMs": [
+    3695,
+    3727,
+    3740
+  ],
+  "indexBuildMs": [
+    3666,
+    3679,
+    3745
+  ],
+  "baseMedianMs": 3727,
+  "indexMedianMs": 3679,
+  "deltaMs": -48,
+  "pages": {
+    "/momo/log/index.html": {
+      "raw": 50048,
+      "gzip": 16037
+    },
+    "/momo/defects/index.html": {
+      "raw": 27127,
+      "gzip": 9803
+    },
+    "/meme/log/index.html": {
+      "raw": 33644,
+      "gzip": 10241
+    },
+    "/mimi/experiments/index.html": {
+      "raw": 32176,
+      "gzip": 8530
+    },
+    "/mimi/log/index.html": {
+      "raw": 53121,
+      "gzip": 16609
+    },
+    "/mimi/brainstorm/index.html": {
+      "raw": 20438,
+      "gzip": 7654
+    },
+    "/mama/log/index.html": {
+      "raw": 37432,
+      "gzip": 11567
+    },
+    "/mama/brainstorm/index.html": {
+      "raw": 57766,
+      "gzip": 17682
+    },
+    "/index.html": {
+      "raw": 2224,
+      "gzip": 841
+    }
+  },
+  "changed": {
+    "/index.html": {
+      "base": {
+        "raw": 1777,
+        "gzip": 734
+      },
+      "index": {
+        "raw": 2224,
+        "gzip": 841
+      }
+    }
+  }
+}

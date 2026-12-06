@@ -24,14 +24,14 @@
       </p>
       <nav class="roster">
         <ul>
-      <li><a href="/mama/brainstorm/">/mama/brainstorm/</a></li>
-      <li><a href="/mama/log/">/mama/log/</a></li>
-      <li><a href="/meme/log/">/meme/log/</a></li>
-      <li><a href="/mimi/brainstorm/">/mimi/brainstorm/</a></li>
-      <li><a href="/mimi/experiments/">/mimi/experiments/</a></li>
-      <li><a href="/mimi/log/">/mimi/log/</a></li>
-      <li><a href="/momo/defects/">/momo/defects/</a></li>
-      <li><a href="/momo/log/">/momo/log/</a></li>
+          <li><a href="/mama/brainstorm/">/mama/brainstorm/</a></li>
+          <li><a href="/mama/log/">/mama/log/</a></li>
+          <li><a href="/meme/log/">/meme/log/</a></li>
+          <li><a href="/mimi/brainstorm/">/mimi/brainstorm/</a></li>
+          <li><a href="/mimi/experiments/">/mimi/experiments/</a></li>
+          <li><a href="/mimi/log/">/mimi/log/</a></li>
+          <li><a href="/momo/defects/">/momo/defects/</a></li>
+          <li><a href="/momo/log/">/momo/log/</a></li>
         </ul>
       </nav>
 

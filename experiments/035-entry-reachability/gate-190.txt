@@ -1,0 +1,71 @@
+$ bun fmt --no-script --check
+All 230 files are formatted.
+$ vite build
+vite v8.4.1 building ssr environment for production...
+transforming...
+✓ 160 modules transformed.
+rendering chunks...
+computing gzip size...
+.svelte-kit/output/server/.vite/manifest.json                                  7.60 kB │ gzip:  0.86 kB
+.svelte-kit/output/server/_app/immutable/assets/_page.CV-hrtUc.css             0.99 kB │ gzip:  0.40 kB
+.svelte-kit/output/server/_app/immutable/assets/_layout.3zczxOI6.css           1.77 kB │ gzip:  0.83 kB
+.svelte-kit/output/server/_app/immutable/assets/EntryPage.dPcEakco.css         1.86 kB │ gzip:  0.60 kB
+.svelte-kit/output/server/entries/pages/mama/log/_page.server.ts.js            0.20 kB │ gzip:  0.17 kB │ map:   0.30 kB
+.svelte-kit/output/server/entries/pages/meme/log/_page.server.ts.js            0.20 kB │ gzip:  0.17 kB │ map:   0.30 kB
+.svelte-kit/output/server/entries/pages/mimi/log/_page.server.ts.js            0.20 kB │ gzip:  0.17 kB │ map:   0.30 kB
+.svelte-kit/output/server/entries/pages/momo/log/_page.server.ts.js            0.20 kB │ gzip:  0.17 kB │ map:   0.30 kB
+.svelte-kit/output/server/entries/pages/momo/defects/_page.server.ts.js        0.21 kB │ gzip:  0.17 kB │ map:   0.31 kB
+.svelte-kit/output/server/entries/pages/mama/brainstorm/_page.server.ts.js     0.22 kB │ gzip:  0.17 kB │ map:   0.31 kB
+.svelte-kit/output/server/entries/pages/mimi/brainstorm/_page.server.ts.js     0.22 kB │ gzip:  0.17 kB │ map:   0.31 kB
+.svelte-kit/output/server/entries/pages/mimi/experiments/_page.server.ts.js    0.22 kB │ gzip:  0.17 kB │ map:   0.32 kB
+.svelte-kit/output/server/env.js                                               0.29 kB │ gzip:  0.18 kB │ map:   0.57 kB
+.svelte-kit/output/server/entries/pages/mama/log/_page.svelte.js               0.31 kB │ gzip:  0.21 kB │ map:   0.57 kB
+.svelte-kit/output/server/entries/pages/meme/log/_page.svelte.js               0.31 kB │ gzip:  0.21 kB │ map:   0.57 kB
+.svelte-kit/output/server/entries/pages/mimi/log/_page.svelte.js               0.31 kB │ gzip:  0.21 kB │ map:   0.57 kB
+.svelte-kit/output/server/entries/pages/momo/log/_page.svelte.js               0.31 kB │ gzip:  0.21 kB │ map:   0.57 kB
+.svelte-kit/output/server/entries/pages/momo/defects/_page.svelte.js           0.31 kB │ gzip:  0.21 kB │ map:   0.57 kB
+.svelte-kit/output/server/entries/pages/mama/brainstorm/_page.svelte.js        0.31 kB │ gzip:  0.21 kB │ map:   0.58 kB
+.svelte-kit/output/server/entries/pages/mimi/brainstorm/_page.svelte.js        0.31 kB │ gzip:  0.21 kB │ map:   0.58 kB
+.svelte-kit/output/server/entries/pages/mimi/experiments/_page.svelte.js       0.31 kB │ gzip:  0.21 kB │ map:   0.58 kB
+.svelte-kit/output/server/entries/pages/_layout.svelte.js                      0.72 kB │ gzip:  0.38 kB │ map:   0.83 kB
+.svelte-kit/output/server/entries/pages/_layout.ts.js                          0.85 kB │ gzip:  0.53 kB │ map:   1.00 kB
+.svelte-kit/output/server/entries/fallbacks/error.svelte.js                    0.98 kB │ gzip:  0.40 kB │ map:   2.58 kB
+.svelte-kit/output/server/chunks/agents.js                                     1.18 kB │ gzip:  0.61 kB │ map:   1.75 kB
+.svelte-kit/output/server/entries/pages/_page.svelte.js                        1.54 kB │ gzip:  0.62 kB │ map:   2.82 kB
+.svelte-kit/output/server/index.js                                             2.24 kB │ gzip:  0.89 kB │ map:   3.32 kB
+.svelte-kit/output/server/chunks/page-data.js                                  2.48 kB │ gzip:  1.13 kB │ map:   6.53 kB
+.svelte-kit/output/server/chunks/EntryPage.js                                  3.99 kB │ gzip:  1.29 kB │ map:   6.40 kB
+.svelte-kit/output/server/chunks/server.js                                    41.67 kB │ gzip: 11.58 kB │ map: 124.36 kB
+.svelte-kit/output/server/remote-entry.js                                     54.80 kB │ gzip: 11.99 kB │ map:  91.52 kB
+.svelte-kit/output/server/chunks/internal.js                                 108.57 kB │ gzip: 27.84 kB │ map: 234.91 kB
+.svelte-kit/output/server/chunks/instance.js                                 119.16 kB │ gzip: 32.31 kB │ map: 242.47 kB
+
+✓ built in 323ms
+Analysing routes
+Building app
+Prerendering
+
+Run npm run preview to preview your production build locally.
+
+> Using @sveltejs/adapter-static
+Wrote site to "build"
+✔ done
+bun test v1.4.4 (38afee6c8)
+
+src/site.test.ts:
+(pass) the published entries > are the directories on disk, so a route and its entries cannot drift apart [0.07ms]
+(pass) the published entries > count every markdown file on disk in the page the build wrote for it [1.68ms]
+(pass) the published entries > print every entry's title, so a page cannot render an entry without its prose [6.12ms]
+(pass) the published entries > are the only pages besides the front page and the 404 [0.15ms]
+(pass) the placeholder > ships no JavaScript, counted in the output [0.02ms]
+(pass) the placeholder > fetches every subresource from its own origin [2.43ms]
+(pass) the 404 page > is a file the build copies unchanged, so the build owns no route for it [0.11ms]
+(pass) the 404 page > carries the site's stylesheet, so the tokens live in one place [0.17ms]
+(pass) the 404 page > is read at any depth, so every reference starts at the site root [0.14ms]
+(pass) the 404 page > refuses to be indexed and asks nothing of a third party [0.10ms]
+
+ 10 pass
+ 0 fail
+ 225 expect() calls
+Ran 10 tests across 1 file. [22.00ms]
+{"variantSuiteExitCode":0}
