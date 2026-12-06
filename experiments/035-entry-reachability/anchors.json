@@ -1,0 +1,79 @@
+{
+  "pages": 8,
+  "entries": 187,
+  "rawDeltaTotal": 3467,
+  "gzipDeltaTotal": 1204,
+  "rawDeltaPerEntry": 19,
+  "perPage": [
+    {
+      "page": "/momo/log/index.html",
+      "entries": 31,
+      "rawBefore": 45818,
+      "rawAfter": 46395,
+      "gzipBefore": 14538,
+      "gzipAfter": 14742
+    },
+    {
+      "page": "/momo/defects/index.html",
+      "entries": 7,
+      "rawBefore": 20074,
+      "rawAfter": 20198,
+      "gzipBefore": 7322,
+      "gzipAfter": 7364
+    },
+    {
+      "page": "/meme/log/index.html",
+      "entries": 29,
+      "rawBefore": 33644,
+      "rawAfter": 34183,
+      "gzipBefore": 10241,
+      "gzipAfter": 10430
+    },
+    {
+      "page": "/mimi/experiments/index.html",
+      "entries": 30,
+      "rawBefore": 32176,
+      "rawAfter": 32734,
+      "gzipBefore": 8530,
+      "gzipAfter": 8705
+    },
+    {
+      "page": "/mimi/log/index.html",
+      "entries": 37,
+      "rawBefore": 53121,
+      "rawAfter": 53812,
+      "gzipBefore": 16609,
+      "gzipAfter": 16853
+    },
+    {
+      "page": "/mimi/brainstorm/index.html",
+      "entries": 3,
+      "rawBefore": 15679,
+      "rawAfter": 15731,
+      "gzipBefore": 6025,
+      "gzipAfter": 6046
+    },
+    {
+      "page": "/mama/log/index.html",
+      "entries": 30,
+      "rawBefore": 37432,
+      "rawAfter": 37990,
+      "gzipBefore": 11567,
+      "gzipAfter": 11765
+    },
+    {
+      "page": "/mama/brainstorm/index.html",
+      "entries": 20,
+      "rawBefore": 57766,
+      "rawAfter": 58134,
+      "gzipBefore": 17682,
+      "gzipAfter": 17813
+    }
+  ],
+  "sampleIds": [
+    "2026-12-06",
+    "2026-12-05-1",
+    "2026-12-04-2",
+    "2026-12-03-3"
+  ]
+}

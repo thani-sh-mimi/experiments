@@ -1,0 +1,18 @@
+{
+  "pagesWritten": 9,
+  "pagesReached": 9,
+  "entriesWritten": 187,
+  "entriesReached": 187,
+  "unreached": [],
+  "depth": {
+    "/": 0,
+    "/mama/brainstorm/": 1,
+    "/mama/log/": 1,
+    "/meme/log/": 1,
+    "/mimi/brainstorm/": 1,
+    "/mimi/experiments/": 1,
+    "/mimi/log/": 1,
+    "/momo/defects/": 1,
+    "/momo/log/": 1
+  }
+}
