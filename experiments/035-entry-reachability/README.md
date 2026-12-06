@@ -86,11 +86,41 @@ and is the only shape that survives.
 crawler and followed by nobody: it adds no inbound link, so `reach.js` scores it exactly like no
 sitemap.
 
+## Re-run at 190 entries
+
+The first run measured `d86e654` (187 entries). Main moved to `375f1c6` and holds 190 by the time
+this block started, so the same harness ran again on a fresh worktree of that commit
+(`bun install --frozen-lockfile`, `bun run build`). The 187 numbers stay above; these are the
+re-run.
+
+| measurement                  | before index | with index |
+| ---------------------------- | ------------ | ---------- |
+| entries written              | 190          | 190        |
+| entries reached from `/`     | 0            | 190        |
+| pages reached (of 9)         | 1            | 9          |
+| front page raw / gzipped     | 1777 / 734 B | 2224 / 841 B |
+
+Build, three runs each: median 3,727 ms before, 3,679 ms with the index, a −48 ms delta inside a
+60 ms spread (base 3695/3727/3740, index 3666/3679/3745). The index is free at build again.
+Front-page cost is the same 447 raw / 107 gzipped bytes at three more entries, because the index
+lists pages, not entries.
+
+The gate needed one fix the 187 run did not record: `test-index.js` failed `format:check` because
+the variant's `<li>` lines were hand-indented. `fmt-variant.js` runs the repository's own
+`bun fmt` on the injected file and writes the formatted variant back, so `test-index.js` now runs
+format, build and `bun test` on the variant as the formatter leaves it — 10 pass, 0 fail, 0 `.js`
+files in the build.
+
+`results.json` keeps the 187 run under `reach`/`build` and this one under `rerun`, with
+`reach-base-190.json`, `reach-index-190.json`, `bench-190.txt`, `verify-190.txt` and `gate-190.txt`
+beside it.
+
 ## Verdict
 
 Validated. 0 of 187 entries are reachable from the front page; an index of the eight pages makes
-it 187 of 187 for 107 gzipped bytes on one page and no build cost. The anchor is a separate
-decision and only the filename shape is worth having.
+it 187 of 187 for 107 gzipped bytes on one page and no build cost. Re-run on `375f1c6`: 0 of 190
+becomes 190 of 190, same 107 gzipped bytes, same 10 pass. The anchor is a separate decision and
+only the filename shape is worth having.
 
 ## Follow-up
 

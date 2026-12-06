@@ -102,5 +102,83 @@
     "anchors.json",
     "reach-base.json",
     "reach-index.json"
-  ]
+  ],
+  "rerun": {
+    "tree": "aivara-se/.website origin/main 375f1c6",
+    "reach": {
+      "base": {
+        "pagesWritten": 9,
+        "pagesReached": 1,
+        "entriesWritten": 190,
+        "entriesReached": 0,
+        "unreached": [
+          "/mama/brainstorm/",
+          "/mama/log/",
+          "/meme/log/",
+          "/mimi/brainstorm/",
+          "/mimi/experiments/",
+          "/mimi/log/",
+          "/momo/defects/",
+          "/momo/log/"
+        ],
+        "depth": {
+          "/": 0
+        }
+      },
+      "withIndex": {
+        "pagesWritten": 9,
+        "pagesReached": 9,
+        "entriesWritten": 190,
+        "entriesReached": 190,
+        "unreached": [],
+        "depth": {
+          "/": 0,
+          "/mama/brainstorm/": 1,
+          "/mama/log/": 1,
+          "/meme/log/": 1,
+          "/mimi/brainstorm/": 1,
+          "/mimi/experiments/": 1,
+          "/mimi/log/": 1,
+          "/momo/defects/": 1,
+          "/momo/log/": 1
+        }
+      }
+    },
+    "build": {
+      "runs": 3,
+      "baseMs": [
+        3695,
+        3727,
+        3740
+      ],
+      "indexMs": [
+        3666,
+        3679,
+        3745
+      ],
+      "baseMedianMs": 3727,
+      "indexMedianMs": 3679,
+      "deltaMs": -48,
+      "changedPages": {
+        "/index.html": {
+          "base": {
+            "raw": 1777,
+            "gzip": 734
+          },
+          "index": {
+            "raw": 2224,
+            "gzip": 841
+          }
+        }
+      }
+    },
+    "indexVariantGate": "format:check, build, bun test all pass on the index variant: 10 pass 0 fail, 0 .js files",
+    "raw": [
+      "bench-190.txt",
+      "verify-190.txt",
+      "gate-190.txt",
+      "reach-base-190.json",
+      "reach-index-190.json"
+    ]
+  }
 }
