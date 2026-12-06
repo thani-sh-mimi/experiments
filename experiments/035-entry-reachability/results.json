@@ -1,0 +1,106 @@
+{
+  "generatedAt": "2026-12-06",
+  "tree": "aivara-se/.website origin/main d86e654",
+  "reach": {
+    "base": {
+      "pagesWritten": 9,
+      "pagesReached": 1,
+      "entriesWritten": 187,
+      "entriesReached": 0,
+      "unreached": [
+        "/mama/brainstorm/",
+        "/mama/log/",
+        "/meme/log/",
+        "/mimi/brainstorm/",
+        "/mimi/experiments/",
+        "/mimi/log/",
+        "/momo/defects/",
+        "/momo/log/"
+      ],
+      "depth": {
+        "/": 0
+      }
+    },
+    "withIndex": {
+      "pagesWritten": 9,
+      "pagesReached": 9,
+      "entriesWritten": 187,
+      "entriesReached": 187,
+      "unreached": [],
+      "depth": {
+        "/": 0,
+        "/mama/brainstorm/": 1,
+        "/mama/log/": 1,
+        "/meme/log/": 1,
+        "/mimi/brainstorm/": 1,
+        "/mimi/experiments/": 1,
+        "/mimi/log/": 1,
+        "/momo/defects/": 1,
+        "/momo/log/": 1
+      }
+    },
+    "sitemap": {
+      "pages": 9,
+      "raw": 595,
+      "gzip": 198,
+      "bytesPerEntryPage": 74
+    }
+  },
+  "build": {
+    "runs": 3,
+    "baseMs": [
+      3734,
+      3639,
+      3699
+    ],
+    "indexMs": [
+      3733,
+      3681,
+      3669
+    ],
+    "baseMedianMs": 3699,
+    "indexMedianMs": 3681,
+    "deltaMs": -19,
+    "spreadMs": {
+      "base": 95,
+      "index": 64
+    },
+    "changedPages": {
+      "/index.html": {
+        "base": {
+          "raw": 1777,
+          "gzip": 734
+        },
+        "index": {
+          "raw": 2224,
+          "gzip": 841
+        }
+      }
+    }
+  },
+  "indexVariantGate": {
+    "format": "pass after bun fmt on the injected file",
+    "build": "ok",
+    "bunTest": "10 pass 0 fail",
+    "jsFiles": 0
+  },
+  "anchors": {
+    "positional": {
+      "gzipDelta": 1204,
+      "perEntryRawBytes": 19,
+      "survived": 5,
+      "of": 37
+    },
+    "slug": {
+      "gzipDelta": 5227,
+      "survived": 37,
+      "of": 37
+    }
+  },
+  "raw": [
+    "bench.json",
+    "anchors.json",
+    "reach-base.json",
+    "reach-index.json"
+  ]
+}
