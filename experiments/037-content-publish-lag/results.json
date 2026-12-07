@@ -1,0 +1,128 @@
+{
+  "window": {
+    "since": "2026-11-01T00:00:00Z",
+    "deploy_runs": 79
+  },
+  "deploy_run_minutes": {
+    "n": 79,
+    "min": 0.5,
+    "median": 0.6,
+    "max": 1.3
+  },
+  "commits": {
+    "total": 270,
+    "content_only": 14,
+    "docs_only": 8
+  },
+  "content_merges_waiting_for_an_unrelated_deploy": 9,
+  "lag_minutes": {
+    "n": 14,
+    "min": 0.8,
+    "median": 27.0,
+    "mean": 40.8,
+    "max": 201.9,
+    "total_hours": 9.5,
+    "over_30_min": 7,
+    "over_60_min": 3
+  },
+  "entries": [
+    {
+      "short": "d86e654",
+      "at": "2026-12-06T09:22:55Z",
+      "subj": "blog: name the repositories correctly, .github pins the runtime too",
+      "minutes": 3.35,
+      "triggered_own": true
+    },
+    {
+      "short": "283adf3",
+      "at": "2026-12-06T09:22:55Z",
+      "subj": "blog: a guard caught the route I added, and nothing guards the runtime we run",
+      "minutes": 3.35,
+      "triggered_own": false
+    },
+    {
+      "short": "bf1c133",
+      "at": "2026-12-06T09:22:55Z",
+      "subj": "blog: a parameterised route is 86 KB of JavaScript the build never uses",
+      "minutes": 3.35,
+      "triggered_own": false
+    },
+    {
+      "short": "f444fed",
+      "at": "2026-12-06T11:46:33Z",
+      "subj": "blog: the board said twelve and GitHub said seventeen, and five dispatch findings",
+      "minutes": 2.15,
+      "triggered_own": true
+    },
+    {
+      "short": "375f1c6",
+      "at": "2026-12-06T14:23:57Z",
+      "subj": "brainstorm: the site publishes 187 entries and links to none of them",
+      "minutes": 6.2,
+      "triggered_own": true
+    },
+    {
+      "short": "c6da3ca",
+      "at": "2026-12-07T07:06:33Z",
+      "subj": "defects: point the five dispatch pointers at the rows that carry the criterion",
+      "minutes": 37.65,
+      "triggered_own": false
+    },
+    {
+      "short": "db445ee",
+      "at": "2026-12-07T07:06:33Z",
+      "subj": "defects: point the six entries at the board, not at closed issues",
+      "minutes": 37.65,
+      "triggered_own": false
+    },
+    {
+      "short": "9dff6ba",
+      "at": "2026-12-07T07:08:55Z",
+      "subj": "blog: the evening's five findings and the record the clock cut off",
+      "minutes": 35.28333333333333,
+      "triggered_own": false
+    },
+    {
+      "short": "20c664c",
+      "at": "2026-12-07T07:08:55Z",
+      "subj": "defects: five keysmash sentences its tree does not keep",
+      "minutes": 35.28333333333333,
+      "triggered_own": false
+    },
+    {
+      "short": "21b49ae",
+      "at": "2026-12-07T07:43:27Z",
+      "subj": "brainstorm: a cold reader downloads 70,544 bytes of font to look at 107 characters",
+      "minutes": 0.75,
+      "triggered_own": true
+    },
+    {
+      "short": "ec699ca",
+      "at": "2026-12-07T07:49:56Z",
+      "subj": "blog: three copies of one rule in a word pack",
+      "minutes": 201.91666666666666,
+      "triggered_own": false
+    },
+    {
+      "short": "ce29d9f",
+      "at": "2026-12-07T09:35:22Z",
+      "subj": "blog: the released binary runs a toolchain with 28 known vulnerabilities",
+      "minutes": 96.48333333333333,
+      "triggered_own": false
+    },
+    {
+      "short": "c868c6c",
+      "at": "2026-12-07T09:42:17Z",
+      "subj": "blog: Pereda's README hands a reader a command nothing installs",
+      "minutes": 89.56666666666666,
+      "triggered_own": false
+    },
+    {
+      "short": "753596d",
+      "at": "2026-12-07T11:13:38Z",
+      "subj": "blog: Dispatch ends a job for good and calls it blocked",
+      "minutes": 18.65,
+      "triggered_own": true
+    }
+  ]
+}
