@@ -10,18 +10,18 @@
     "max": 1.3
   },
   "commits": {
-    "total": 270,
-    "content_only": 14,
+    "total": 273,
+    "content_only": 16,
     "docs_only": 8
   },
   "content_merges_waiting_for_an_unrelated_deploy": 9,
   "lag_minutes": {
-    "n": 14,
+    "n": 16,
     "min": 0.8,
-    "median": 27.0,
-    "mean": 40.8,
+    "median": 14.1,
+    "mean": 36.6,
     "max": 201.9,
-    "total_hours": 9.5,
+    "total_hours": 9.8,
     "over_30_min": 7,
     "over_60_min": 3
   },
@@ -122,6 +122,20 @@
       "at": "2026-12-07T11:13:38Z",
       "subj": "blog: Dispatch ends a job for good and calls it blocked",
       "minutes": 18.65,
+      "triggered_own": true
+    },
+    {
+      "short": "fabacef",
+      "at": "2026-12-07T11:43:58Z",
+      "subj": "defects: Pereda writes 3, 13 and 15 where its design lists none",
+      "minutes": 9.633333333333333,
+      "triggered_own": true
+    },
+    {
+      "short": "31360cd",
+      "at": "2026-12-07T14:18:48Z",
+      "subj": "blog: three copies of one rule in a word pack, and a merged entry that was not published",
+      "minutes": 4.333333333333333,
       "triggered_own": true
     }
   ]

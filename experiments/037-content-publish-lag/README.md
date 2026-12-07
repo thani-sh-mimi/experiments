@@ -7,20 +7,27 @@ workflow ignores every `**.md` path, so a push that touches only content starts 
 does such a merge wait before a reader can see it, and what would it cost to remove the wait?
 
 Measured 2026-12-07 on `aivara-se/.website` at `origin/main` `753596d`, from the Actions API and
-`git log` only. No tree was changed to take the number.
+`git log` only. No tree was changed to take the number. Re-run at 15:29Z the same day, after two
+more content merges landed on `main`: 16 content-only merges, median wait **14.1** min (was 27 min
+over 14 merges at 11:42Z). Every other figure below is from that re-run; the median moves with the
+window, the worst case and the total do not.
 
 ## Answer
 
 | Measure | Value |
 | --- | --- |
 | Deploy run duration, 79 successful runs | min 0.5, **median 0.6**, max 1.3 min |
-| Content-only merges on main since 1 Nov | 14 |
-| Those that were the head of a deploy run | 5 |
+| Content-only merges on main since 1 Nov | 16 |
+| Those that were the head of a deploy run | 7 |
 | Those that waited for a later, unrelated push | 9 |
-| Wait: min / **median** / mean / max | 0.8 / **27** / 41 / 202 min |
-| Waited over 30 min | 7 of 14 |
-| Waited over 1 h | 3 of 14 |
-| Total publish lag in the window | 9.5 h |
+| Wait: min / **median** / mean / max | 0.8 / **14.1** / 36.6 / 201.9 min |
+| Waited over 30 min | 7 of 16 |
+| Waited over 1 h | 3 of 16 |
+| Total publish lag in the window | 9.8 h |
+
+The median is the figure that moves: merges landing just before a code push wait minutes, and the
+sample is small. The two that hold the finding are the worst case and the count — 9 of 16 merges
+never started a run of their own, and the worst waited 3 h 22 min.
 
 The three worst are all 7 December: `ec699ca` 202 min, `ce29d9f` 96 min, `c868c6c` 90 min. None of
 them triggered anything; they became visible because `6d19cf7` merged a `src/` change at 11:11:51Z
@@ -38,7 +45,7 @@ so.
 
 Drop `paths-ignore: - "**.md"` from `.github/workflows/deploy.yml`. A deploy costs 40 seconds, and
 content merges run at about two a day (14 in the 2 days measured, 5 and 9). That is roughly 80
-seconds a day against 27 minutes of median lag per entry.
+seconds a day against 14 minutes of median lag per entry.
 
 Rejected alternatives:
 
