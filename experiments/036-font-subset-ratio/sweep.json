@@ -1,0 +1,38 @@
+[
+  {
+    "codepoints": 40,
+    "inter": 12308,
+    "grotesk": 7016,
+    "total": 19324
+  },
+  {
+    "codepoints": 60,
+    "inter": 16808,
+    "grotesk": 9468,
+    "total": 26276
+  },
+  {
+    "codepoints": 80,
+    "inter": 21368,
+    "grotesk": 11412,
+    "total": 32780
+  },
+  {
+    "codepoints": 107,
+    "inter": 28872,
+    "grotesk": 13388,
+    "total": 42260
+  },
+  {
+    "codepoints": 140,
+    "inter": 33504,
+    "grotesk": 15864,
+    "total": 49368
+  },
+  {
+    "codepoints": 199,
+    "inter": 37404,
+    "grotesk": 18836,
+    "total": 56240
+  }
+]

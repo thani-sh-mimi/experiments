@@ -1,0 +1,20 @@
+{
+  "inter": {
+    "variable_subset": 28872,
+    "static": {
+      "400": 13296,
+      "500": 13680,
+      "600": 13744
+    },
+    "static_total": 40720
+  },
+  "grotesk": {
+    "variable_subset": 13388,
+    "static": {
+      "500": 7696,
+      "600": 7668,
+      "700": 7412
+    },
+    "static_total": 22776
+  }
+}

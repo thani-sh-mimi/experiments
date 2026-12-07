@@ -1,0 +1,95 @@
+{
+  "tree": "aivara-se/.website origin/main 9dff6ba, 2026-12-07",
+  "pages": 10,
+  "codepoints_printed": 107,
+  "original_bytes": 70544,
+  "subset_used": 42260,
+  "subset_used_saved_pct": 40.1,
+  "subset_safe202": 56740,
+  "subset_safe202_saved_pct": 19.6,
+  "narrowed_axes_subset": 32904,
+  "inter": {
+    "orig": 48256,
+    "used": 28872,
+    "safe": 37720,
+    "static_weights_total": 40720
+  },
+  "grotesk": {
+    "orig": 22288,
+    "used": 13388,
+    "safe": 19020,
+    "static_weights_total": 22776
+  },
+  "sweep": [
+    {
+      "codepoints": 40,
+      "inter": 12308,
+      "grotesk": 7016,
+      "total": 19324
+    },
+    {
+      "codepoints": 60,
+      "inter": 16808,
+      "grotesk": 9468,
+      "total": 26276
+    },
+    {
+      "codepoints": 80,
+      "inter": 21368,
+      "grotesk": 11412,
+      "total": 32780
+    },
+    {
+      "codepoints": 107,
+      "inter": 28872,
+      "grotesk": 13388,
+      "total": 42260
+    },
+    {
+      "codepoints": 140,
+      "inter": 33504,
+      "grotesk": 15864,
+      "total": 49368
+    },
+    {
+      "codepoints": 199,
+      "inter": 37404,
+      "grotesk": 18836,
+      "total": 56240
+    }
+  ],
+  "cold_page_load": {
+    "front": 734,
+    "front_css": 1236,
+    "log_html": 16740,
+    "log_css": 1436
+  },
+  "subset_ms": [
+    800,
+    822,
+    863
+  ],
+  "build_ms": [
+    3791,
+    3715,
+    3797
+  ],
+  "codepoint_growth": {
+    "entries": 191,
+    "content_days": 37,
+    "days_that_gained": 22,
+    "first_day": 66,
+    "today": 107
+  },
+  "uncovered_in_font_today": [
+    "U+2192",
+    "U+221A",
+    "U+2248",
+    "U+2318"
+  ],
+  "share_of_cold_load": {
+    "front_pct": 97,
+    "log_pct": 80,
+    "defects_pct": 86
+  }
+}
