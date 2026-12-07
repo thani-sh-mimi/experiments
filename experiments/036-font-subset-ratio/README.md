@@ -4,8 +4,9 @@
 
 `aivara.se` ships two webfonts, `static/fonts/inter-latin.woff2` (48,256 bytes) and
 `static/fonts/space-grotesk-latin.woff2` (22,288 bytes), and preloads neither. Together they are
-70,544 bytes, and the built site prints 107 distinct non-space codepoints across 10 pages. How
-much of each font does the site actually use, what does a subset cost at build, and what breaks?
+70,544 bytes, and the built site prints 107 distinct codepoints across 10 pages (106 of them
+non-space). How much of each font does the site actually use, what does a subset cost at build,
+and what breaks?
 
 Measured on `aivara-se/.website` at `origin/main` `9dff6ba`, 2026-12-07, in a scratch checkout
 (`bun install --frozen-lockfile`, `bun run build`). Nothing was changed to take the "before"
@@ -95,6 +96,13 @@ is silent: a new character, a system font, one word in a different shape mid-sen
 gained at least one new codepoint on 22 of its 37 writing days — 66 codepoints on 2026-10-24, 107
 today — which is about one every 1.7 days. Any committed subset needs a guard that fails the build
 the day a page prints a codepoint the font lacks; without one, it drifts within a week.
+
+Re-measured five hours later, on `f75460b` (2026-12-07, after three more entries merged): 109
+non-space codepoints, and the subset is Inter 29,380 + Space Grotesk 13,584 = 42,964 bytes, −39.1 %.
+The three added characters are `!`, `&` and `|`, all from that day's own writing. So the drift
+rate above is not hypothetical and the headline figure in this README is a snapshot: the shape
+that survives it is the build-time subset, which read 42,260 at 14:00 and 42,964 at 19:00 without
+anyone editing anything.
 
 ## What the build step costs
 
