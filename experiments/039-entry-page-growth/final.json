@@ -6,6 +6,7 @@
  },
  "cap": 20,
  "horizon_days": 365,
+ "rate_window": "30 days ending the newest entry date",
  "pages": [
   {
    "page": "mama/brainstorm",

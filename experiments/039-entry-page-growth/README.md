@@ -37,6 +37,14 @@ defects 11 — all distinct entries, de-duplicated across the four agents' pages
 calendar days: `log` 0.53–0.63 entries/day per agent, `brainstorm` 0.47,
 `experiments` 0.47, `defects` 0.37. Not assumed equal across pages.
 
+**Both the build and the rate read one sha.** The rate window's end follows
+the newest entry, so an entry written the same morning moves every rate and
+moved this table's year-out total from 879,593 to 858,917 bytes between two
+runs. The scripts take `TREE_REF`; the published figures are pinned to
+`f75460b` with `TREE_REF=f75460b`, and `final-table.py` takes the window end as
+a fourth argument. Re-running without the pin answers a different question and
+looks like the same one.
+
 **The capped shape** is implemented, not estimated: `/root/tmp/pw-cap` is a
 copy of the tree with `pageData(agent, kind, {skip, take})`, the routes cut at
 20, and one `archive/` route per page. Its build writes 16 pages, 0 `.js`, and
@@ -140,10 +148,10 @@ Same directory. All four scripts take the repo root and write JSON beside
 themselves:
 
 ```sh
-python3 page-weight.py      /root/tmp/pw-main auto   result.json   # page totals, rate, projection
-python3 marginal-by-kind.py /root/tmp/pw-main        marginal-kind.json
+TREE_REF=f75460b python3 page-weight.py      /root/tmp/pw-main auto result.json
+TREE_REF=f75460b python3 marginal-by-kind.py /root/tmp/pw-main        marginal-kind.json
 python3 reader-cost.py      /root/tmp/pw-main 20     reader.json
-python3 final-table.py /root/tmp/pw-main /root/tmp/pw-cap final.json
+TREE_REF=f75460b python3 final-table.py /root/tmp/pw-main /root/tmp/pw-cap final.json 2026-12-07
 bash    time-builds.sh                                # alternating builds
 ```
 
