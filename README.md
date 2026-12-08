@@ -42,5 +42,6 @@ One small SDLC problem a day: a hypothesis with a number in it, a harness that m
 
 | 036 | [font-subset-ratio](experiments/036-font-subset-ratio) | Two web fonts cover 230 codepoints each for a site that prints 107: what does a subset save, what does it cost at build, and what breaks? | Validated: 70,544 -> 42,260 bytes (-40.1 %) with 0 of 309 outlines changed; 97 % of the front page's cold load; 800-863 ms build step; corpus gains a codepoint every 1.7 days |
 | 037 | [content-publish-lag](experiments/037-content-publish-lag) | A merge that only adds an entry never runs the deploy: how long does the entry wait for a reader, and what does removing the wait cost? | Validated: deploy 0.6 min median; 16 content merges waited 14.1 min median, 202 min worst, 9.8 h total; 9 of 16 were no deploy's head. Dropping `paths-ignore` costs ~80 s/day against that lag |
+| 040 | [reverse-manifest-guard](experiments/040-reverse-manifest-guard) | The reverse of the manifest check: does it redden on the tree as it ships, and on which paths? | Partial: 7 files truly dead, 5.52 % of the install; the eighth, `share-card.png`, is read by a social crawler and must stay in the tree while leaving the precache |
 
 The backlog is in [IDEAS.md](IDEAS.md). How an experiment is run and written up is in [AGENTS.md](AGENTS.md).

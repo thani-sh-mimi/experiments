@@ -1,0 +1,55 @@
+{
+  "rev": "origin/main",
+  "installGz": 1770198,
+  "rows": [
+    {
+      "path": "assets/share-card.png",
+      "raw": 92427,
+      "gz": 89795
+    },
+    {
+      "path": "assets/fonts/inter-latin.woff2",
+      "raw": 48256,
+      "gz": 48252
+    },
+    {
+      "path": "assets/fonts/space-grotesk-latin.woff2",
+      "raw": 22288,
+      "gz": 22311
+    },
+    {
+      "path": "assets/audio/star.ogg",
+      "raw": 14169,
+      "gz": 13123
+    },
+    {
+      "path": "assets/audio/swoosh.ogg",
+      "raw": 6901,
+      "gz": 5997
+    },
+    {
+      "path": "assets/audio/move.ogg",
+      "raw": 5859,
+      "gz": 4031
+    },
+    {
+      "path": "assets/fonts/OFL-SpaceGrotesk.txt",
+      "raw": 4495,
+      "gz": 2019
+    },
+    {
+      "path": "assets/fonts/OFL-Inter.txt",
+      "raw": 4377,
+      "gz": 1952
+    }
+  ],
+  "seven": {
+    "raw": 106345,
+    "gz": 97685
+  },
+  "eight": {
+    "raw": 198772,
+    "gz": 187480
+  },
+  "installAfterSeven": 1672513
+}
