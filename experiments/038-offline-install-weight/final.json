@@ -1,0 +1,56 @@
+{
+  "rev": "origin/main",
+  "files": 78,
+  "totalRaw": 2437583,
+  "totalGz": 1772254,
+  "world": {
+    "path": "assets/map/world.jpg",
+    "raw": 1110084,
+    "gz": 1097210
+  },
+  "dead": [
+    {
+      "path": "assets/share-card.png",
+      "raw": 92427,
+      "gz": 89820
+    },
+    {
+      "path": "assets/fonts/inter-latin.woff2",
+      "raw": 48256,
+      "gz": 48286
+    },
+    {
+      "path": "assets/fonts/space-grotesk-latin.woff2",
+      "raw": 22288,
+      "gz": 22353
+    },
+    {
+      "path": "assets/audio/star.ogg",
+      "raw": 14169,
+      "gz": 13148
+    },
+    {
+      "path": "assets/audio/swoosh.ogg",
+      "raw": 6901,
+      "gz": 6024
+    },
+    {
+      "path": "assets/audio/move.ogg",
+      "raw": 5859,
+      "gz": 4056
+    },
+    {
+      "path": "assets/fonts/OFL-SpaceGrotesk.txt",
+      "raw": 4495,
+      "gz": 2056
+    },
+    {
+      "path": "assets/fonts/OFL-Inter.txt",
+      "raw": 4377,
+      "gz": 1982
+    }
+  ],
+  "keptGz": 1584529,
+  "q90Bytes": 337504,
+  "q90Gz": 337584
+}
