@@ -1,0 +1,224 @@
+{
+ "root": ".",
+ "rate_source": "content/ on origin/main, last 30 days",
+ "rate_days": 30,
+ "flat_rate": null,
+ "method": "median gzip of one entry segment; page cost and cap measured on the built document",
+ "pages": [
+  {
+   "page": "mama/brainstorm",
+   "articles_now": 21,
+   "entries_per_day": 0.467,
+   "raw_now": 63876,
+   "gzip_now": 19740,
+   "gzip_per_entry_median": 1210,
+   "gzip_per_entry_mean": 1310.9,
+   "gzip_at_cap20": 19235,
+   "gzip_at_cap10": 12028,
+   "rebuild_matches_tree": true,
+   "projection": {
+    "30": {
+     "articles": 35,
+     "gzip": 36680
+    },
+    "90": {
+     "articles": 63,
+     "gzip": 70560
+    },
+    "365": {
+     "articles": 191,
+     "gzip": 225440
+    }
+   }
+  },
+  {
+   "page": "mama/log",
+   "articles_now": 31,
+   "entries_per_day": 0.567,
+   "raw_now": 40059,
+   "gzip_now": 12460,
+   "gzip_per_entry_median": 565,
+   "gzip_per_entry_mean": 639.3,
+   "gzip_at_cap20": 9307,
+   "gzip_at_cap10": 6556,
+   "rebuild_matches_tree": true,
+   "projection": {
+    "30": {
+     "articles": 48,
+     "gzip": 22065
+    },
+    "90": {
+     "articles": 82,
+     "gzip": 41275
+    },
+    "365": {
+     "articles": 238,
+     "gzip": 129415
+    }
+   }
+  },
+  {
+   "page": "meme/log",
+   "articles_now": 30,
+   "entries_per_day": 0.533,
+   "raw_now": 36872,
+   "gzip_now": 11298,
+   "gzip_per_entry_median": 526.5,
+   "gzip_per_entry_mean": 602.3,
+   "gzip_at_cap20": 9049,
+   "gzip_at_cap10": 6356,
+   "rebuild_matches_tree": true,
+   "projection": {
+    "30": {
+     "articles": 46,
+     "gzip": 19722
+    },
+    "90": {
+     "articles": 78,
+     "gzip": 36570
+    },
+    "365": {
+     "articles": 225,
+     "gzip": 113966
+    }
+   }
+  },
+  {
+   "page": "mimi/brainstorm",
+   "articles_now": 5,
+   "entries_per_day": 0.167,
+   "raw_now": 24432,
+   "gzip_now": 9059,
+   "gzip_per_entry_median": 2098,
+   "gzip_per_entry_mean": 2049.6,
+   "gzip_at_cap20": 9059,
+   "gzip_at_cap10": 9059,
+   "rebuild_matches_tree": true,
+   "projection": {
+    "30": {
+     "articles": 10,
+     "gzip": 19549
+    },
+    "90": {
+     "articles": 20,
+     "gzip": 40529
+    },
+    "365": {
+     "articles": 66,
+     "gzip": 137037
+    }
+   }
+  },
+  {
+   "page": "mimi/experiments",
+   "articles_now": 30,
+   "entries_per_day": 0.467,
+   "raw_now": 32176,
+   "gzip_now": 8493,
+   "gzip_per_entry_median": 559.5,
+   "gzip_per_entry_mean": 556.8,
+   "gzip_at_cap20": 6745,
+   "gzip_at_cap10": 4256,
+   "rebuild_matches_tree": true,
+   "projection": {
+    "30": {
+     "articles": 44,
+     "gzip": 16326
+    },
+    "90": {
+     "articles": 72,
+     "gzip": 31992
+    },
+    "365": {
+     "articles": 200,
+     "gzip": 103608
+    }
+   }
+  },
+  {
+   "page": "mimi/log",
+   "articles_now": 38,
+   "entries_per_day": 0.633,
+   "raw_now": 56466,
+   "gzip_now": 17759,
+   "gzip_per_entry_median": 627.0,
+   "gzip_per_entry_mean": 749.8,
+   "gzip_at_cap20": 12934,
+   "gzip_at_cap10": 9458,
+   "rebuild_matches_tree": true,
+   "projection": {
+    "30": {
+     "articles": 57,
+     "gzip": 29672
+    },
+    "90": {
+     "articles": 95,
+     "gzip": 53498
+    },
+    "365": {
+     "articles": 269,
+     "gzip": 162596
+    }
+   }
+  },
+  {
+   "page": "momo/defects",
+   "articles_now": 11,
+   "entries_per_day": 0.367,
+   "raw_now": 41533,
+   "gzip_now": 14269,
+   "gzip_per_entry_median": 1519,
+   "gzip_per_entry_mean": 1645.6,
+   "gzip_at_cap20": 14269,
+   "gzip_at_cap10": 13790,
+   "rebuild_matches_tree": true,
+   "projection": {
+    "30": {
+     "articles": 22,
+     "gzip": 30978
+    },
+    "90": {
+     "articles": 44,
+     "gzip": 64396
+    },
+    "365": {
+     "articles": 145,
+     "gzip": 217815
+    }
+   }
+  },
+  {
+   "page": "momo/log",
+   "articles_now": 33,
+   "entries_per_day": 0.6,
+   "raw_now": 54086,
+   "gzip_now": 17342,
+   "gzip_per_entry_median": 594,
+   "gzip_per_entry_mean": 796.6,
+   "gzip_at_cap20": 13431,
+   "gzip_at_cap10": 10400,
+   "rebuild_matches_tree": true,
+   "projection": {
+    "30": {
+     "articles": 51,
+     "gzip": 28034
+    },
+    "90": {
+     "articles": 87,
+     "gzip": 49418
+    },
+    "365": {
+     "articles": 252,
+     "gzip": 147428
+    }
+   }
+  }
+ ],
+ "total_gzip_now": 110420,
+ "total_gzip_cap20": 94029,
+ "worst_365d": {
+  "page": "mama/brainstorm",
+  "gzip": 225440,
+  "articles": 191
+ }
+}
