@@ -2,11 +2,12 @@
  "tree": {
   "repo": "aivara-se/.website",
   "commit": "f75460b",
-  "date": "2026-12-08"
+  "date": "2026-12-08",
+  "rate_ref": "f75460b"
  },
  "cap": 20,
  "horizon_days": 365,
- "rate_window": "30 days ending the newest entry date",
+ "rate_window": "30 days ending 2026-12-07, content read at f75460b",
  "pages": [
   {
    "page": "mama/brainstorm",
