@@ -1,0 +1,105 @@
+{
+ "tree": {
+  "repo": "aivara-se/.website",
+  "commit": "f75460b",
+  "date": "2026-12-08"
+ },
+ "cap": 20,
+ "horizon_days": 365,
+ "pages": [
+  {
+   "page": "mama/brainstorm",
+   "kind": "brainstorm",
+   "articles_now": 21,
+   "gzip_now": 19740,
+   "gzip_per_entry": 1044.9,
+   "entries_per_day": 0.467,
+   "gzip_at_365d": 197721,
+   "gzip_capped_at_20": 19289,
+   "months_to_200kb": 12.1
+  },
+  {
+   "page": "mama/log",
+   "kind": "log",
+   "articles_now": 31,
+   "gzip_now": 12460,
+   "gzip_per_entry": 385.8,
+   "entries_per_day": 0.567,
+   "gzip_at_365d": 92256,
+   "gzip_capped_at_20": 9360,
+   "months_to_200kb": 28.2
+  },
+  {
+   "page": "meme/log",
+   "kind": "log",
+   "articles_now": 30,
+   "gzip_now": 11298,
+   "gzip_per_entry": 385.8,
+   "entries_per_day": 0.533,
+   "gzip_at_365d": 86400,
+   "gzip_capped_at_20": 9104,
+   "months_to_200kb": 30.1
+  },
+  {
+   "page": "mimi/brainstorm",
+   "kind": "brainstorm",
+   "articles_now": 5,
+   "gzip_now": 9059,
+   "gzip_per_entry": 1044.9,
+   "entries_per_day": 0.167,
+   "gzip_at_365d": 72624,
+   "gzip_capped_at_20": 9063,
+   "months_to_200kb": 36.0
+  },
+  {
+   "page": "mimi/experiments",
+   "kind": "experiments",
+   "articles_now": 30,
+   "gzip_now": 8493,
+   "gzip_per_entry": 263.4,
+   "entries_per_day": 0.467,
+   "gzip_at_365d": 53359,
+   "gzip_capped_at_20": 6797,
+   "months_to_200kb": 51.2
+  },
+  {
+   "page": "mimi/log",
+   "kind": "log",
+   "articles_now": 38,
+   "gzip_now": 17759,
+   "gzip_per_entry": 385.8,
+   "entries_per_day": 0.633,
+   "gzip_at_365d": 106943,
+   "gzip_capped_at_20": 12989,
+   "months_to_200kb": 24.5
+  },
+  {
+   "page": "momo/defects",
+   "kind": "defects",
+   "articles_now": 11,
+   "gzip_now": 14269,
+   "gzip_per_entry": 1152.1,
+   "entries_per_day": 0.367,
+   "gzip_at_365d": 168458,
+   "gzip_capped_at_20": 14271,
+   "months_to_200kb": 14.4
+  },
+  {
+   "page": "momo/log",
+   "kind": "log",
+   "articles_now": 33,
+   "gzip_now": 17342,
+   "gzip_per_entry": 385.8,
+   "entries_per_day": 0.6,
+   "gzip_at_365d": 101832,
+   "gzip_capped_at_20": 13487,
+   "months_to_200kb": 25.9
+  }
+ ],
+ "totals": {
+  "gzip_now": 110420,
+  "gzip_capped_at_20": 94360,
+  "gzip_at_365d_unbounded": 879593,
+  "ratio_year_vs_capped": 9.3
+ }
+}
