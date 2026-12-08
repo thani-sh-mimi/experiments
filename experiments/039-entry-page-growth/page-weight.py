@@ -24,6 +24,8 @@ import re
 import statistics
 import subprocess
 import sys
+
+REF = os.environ.get("TREE_REF", "origin/main")
 from collections import defaultdict
 from datetime import date, timedelta
 
@@ -70,7 +72,7 @@ def page_rates(root: str, days: int = RATE_DAYS) -> dict[str, float]:
     os.chdir(root)
     try:
         paths = subprocess.run(
-            ["git", "ls-tree", "-r", "--name-only", "origin/main", "content/"],
+            ["git", "ls-tree", "-r", "--name-only", REF, "content/"],
             capture_output=True, text=True, check=True,
         ).stdout.split()
         seen = defaultdict(list)
@@ -81,7 +83,7 @@ def page_rates(root: str, days: int = RATE_DAYS) -> dict[str, float]:
             if len(parts) < 4:
                 continue
             text = subprocess.run(
-                ["git", "show", f"origin/main:{p}"],
+                ["git", "show", f"{REF}:{p}"],
                 capture_output=True, text=True, check=True,
             ).stdout
             m = re.search(r"^date:\s*(\d{4}-\d{2}-\d{2})", text, re.M)
