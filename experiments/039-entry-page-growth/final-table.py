@@ -12,7 +12,11 @@ f75460b, 2026-12-08):
   * the gzip of the same page capped at K entries, measured on the spike build
     in /root/tmp/pw-cap where the cap is actually implemented, not estimated
 
-Run: python3 final-table.py <unbounded-build> <capped-build> [out.json]
+Run: python3 final-table.py <unbounded-build> <capped-build> [out.json] [until-date]
+
+`until-date` pins the end of the arrival-rate window (YYYY-MM-DD). Pin it for
+any figure that is published: the default follows the newest entry date, so an
+entry written the same morning moves the window and every rate with it.
 """
 
 import gzip
@@ -20,6 +24,8 @@ import json
 import os
 import re
 import sys
+
+REF = os.environ.get("TREE_REF", "origin/main")
 from collections import defaultdict
 from datetime import date, timedelta
 
@@ -41,14 +47,14 @@ def count_articles(path: str) -> int:
         return fh.read().count("<article")
 
 
-def rates(root: str, days: int = 30) -> dict[str, float]:
+def rates(root: str, days: int = 30, until: str | None = None) -> dict[str, float]:
     import subprocess
 
     cwd = os.getcwd()
     os.chdir(root)
     try:
         paths = subprocess.run(
-            ["git", "ls-tree", "-r", "--name-only", "origin/main", "content/"],
+            ["git", "ls-tree", "-r", "--name-only", REF, "content/"],
             capture_output=True, text=True, check=True,
         ).stdout.split()
         seen = defaultdict(list)
@@ -59,7 +65,7 @@ def rates(root: str, days: int = 30) -> dict[str, float]:
             if len(parts) < 4:
                 continue
             text = subprocess.run(
-                ["git", "show", f"origin/main:{p}"],
+                ["git", "show", f"{REF}:{p}"],
                 capture_output=True, text=True, check=True,
             ).stdout
             m = re.search(r"^date:\s*(\d{4}-\d{2}-\d{2})", text, re.M)
@@ -67,7 +73,7 @@ def rates(root: str, days: int = 30) -> dict[str, float]:
                 seen[f"{parts[1]}/{parts[2]}"].append(date.fromisoformat(m.group(1)))
     finally:
         os.chdir(cwd)
-    newest = max(d for ds in seen.values() for d in ds)
+    newest = date.fromisoformat(until) if until else max(d for ds in seen.values() for d in ds)
     start = newest - timedelta(days=days - 1)
     return {p: len([d for d in ds if d >= start]) / days for p, ds in seen.items()}
 
@@ -75,8 +81,9 @@ def rates(root: str, days: int = 30) -> dict[str, float]:
 def main() -> None:
     unbounded, capped = sys.argv[1], sys.argv[2]
     dest = sys.argv[3] if len(sys.argv) > 3 else None
+    until = sys.argv[4] if len(sys.argv) > 4 else None
     per_entry = json.load(open(os.path.join(os.path.dirname(__file__), "marginal-kind.json")))
-    live = rates(unbounded)
+    live = rates(unbounded, until=until)
 
     rows = []
     print(f"{'page':<19}{'arts':>5}{'gz':>7}{'B/e':>6}{'rate/d':>7}{'+1y':>8}{'capped':>8}{'stops at':>9}")
@@ -106,6 +113,7 @@ def main() -> None:
         "tree": {"repo": "aivara-se/.website", "commit": "f75460b", "date": "2026-12-08"},
         "cap": K,
         "horizon_days": HORIZON,
+        "rate_window": f"30 days ending {until or 'the newest entry date'}",
         "pages": rows,
         "totals": {
             "gzip_now": now_total,

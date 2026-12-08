@@ -17,6 +17,8 @@ import re
 import statistics
 import sys
 
+REF = os.environ.get("TREE_REF", "origin/main")
+
 KIND_PAGES = {
     "log": ["mama/log", "meme/log", "mimi/log", "momo/log"],
     "brainstorm": ["mama/brainstorm", "mimi/brainstorm"],
