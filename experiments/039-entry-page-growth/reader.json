@@ -1,0 +1,86 @@
+{
+ "root": ".",
+ "K": 20,
+ "pages": [
+  {
+   "page": "mama/brainstorm",
+   "articles": 21,
+   "page_gzip": 19740,
+   "newest_entry_gzip": 2671,
+   "newest_share": 0.135,
+   "first_page_gzip": 19235,
+   "archive_gzip": 1632
+  },
+  {
+   "page": "mama/log",
+   "articles": 31,
+   "page_gzip": 12460,
+   "newest_entry_gzip": 1307,
+   "newest_share": 0.105,
+   "first_page_gzip": 9307,
+   "archive_gzip": 4553
+  },
+  {
+   "page": "meme/log",
+   "articles": 30,
+   "page_gzip": 11298,
+   "newest_entry_gzip": 1537,
+   "newest_share": 0.136,
+   "first_page_gzip": 9049,
+   "archive_gzip": 3591
+  },
+  {
+   "page": "mimi/brainstorm",
+   "articles": 5,
+   "page_gzip": 9059,
+   "newest_entry_gzip": 1904,
+   "newest_share": 0.21,
+   "first_page_gzip": 9059,
+   "archive_gzip": 0
+  },
+  {
+   "page": "mimi/experiments",
+   "articles": 30,
+   "page_gzip": 8493,
+   "newest_entry_gzip": 591,
+   "newest_share": 0.07,
+   "first_page_gzip": 6745,
+   "archive_gzip": 3007
+  },
+  {
+   "page": "mimi/log",
+   "articles": 38,
+   "page_gzip": 17759,
+   "newest_entry_gzip": 1621,
+   "newest_share": 0.091,
+   "first_page_gzip": 12934,
+   "archive_gzip": 6337
+  },
+  {
+   "page": "momo/defects",
+   "articles": 11,
+   "page_gzip": 14269,
+   "newest_entry_gzip": 2115,
+   "newest_share": 0.148,
+   "first_page_gzip": 14269,
+   "archive_gzip": 0
+  },
+  {
+   "page": "momo/log",
+   "articles": 33,
+   "page_gzip": 17342,
+   "newest_entry_gzip": 1367,
+   "newest_share": 0.079,
+   "first_page_gzip": 13431,
+   "archive_gzip": 5487
+  }
+ ],
+ "totals": {
+  "page": 110420,
+  "first": 94029,
+  "archive": 24607
+ },
+ "reader_pays_today": 110420,
+ "reader_pays_after": 94029,
+ "saved_through_doorway": 16391
+}
