@@ -1,0 +1,20 @@
+
+/* 5. the licence record: every path ATTRIBUTION.md names is a file this tree has.
+   ATTRIBUTION.md is what a reader checks to learn what the game ships and what it
+   owes; until this rule nothing in the tree opened it. Its backticked spans name
+   25 files, 4 globs and 3 directories, and the gate stayed green when four of those
+   files left the tree. Globs and directories are skipped, not expanded. A span that
+   ends in `:line` is a code reference (`src/ui/theme.js:76`), so the line suffix is
+   dropped before the file is looked for. */
+{
+  const started = performance.now();
+  const record = await read('ATTRIBUTION.md');
+  const spans = [...new Set([...record.matchAll(/`((?:assets|docs|src)\/[^`]+)`/g)].map((match) => match[1]))];
+  const files = spans.map((path) => path.replace(/:\d+(?::\d+)?$/, '')).filter((path) => !path.includes('*') && !path.endsWith('/'));
+  const missing: string[] = [];
+  for (const path of files) if (!(await exists(path))) missing.push(path);
+  for (const path of missing) {
+    problems.push(`ATTRIBUTION.md names ${path}, and this tree has no such file: the record describes something the game does not ship`);
+  }
+  checks.push(`the licence record: ${files.length} paths named in ATTRIBUTION.md, every one a file that is here (${spans.length - files.length} globs and directories skipped), read in ${(performance.now() - started).toFixed(2)} ms`);
+}
