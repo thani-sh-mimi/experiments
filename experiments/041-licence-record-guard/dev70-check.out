@@ -1,0 +1,12 @@
+ok   10 stops (2 of them boss games, 3 packs beside them), 39 puzzles — every FEN legal and every answer a legal move
+ok   copy within a nine-year-old's budgets (longest prompt 63, longest paragraph 167)
+ok   the path: 10 stops, 1 open at the start, every stop reachable, spread over 10 depths
+ok   the path is a chain: 10 lessons, one at every depth, and 3 detours hanging off the road between them
+ok   no course total is written into a file: 39 puzzles, 10 stops and 3 packs are counted from the course
+ok   the manifest is named by code: 37 of 49 paths read out of 37 loaders, 12 more under assets/pieces/ from one template
+ok   the map's art: 15 files, 1153 KB of a 1500 KB budget, 15 of them named by src/ui/assets.js, largest assets/map/world.jpg at 1110084 bytes
+ok   the manifest matches the tree: 49 entries, every one a file that is here, at the size and hash it records
+ok   the art makes no third-party request and carries no <script> (47 shipped files and SVG sources read)
+ok   the licence record: 22 paths named in ATTRIBUTION.md, every one a file that is here (7 globs and directories skipped), read in 0.48 ms
+
+OK — every course rule passes.

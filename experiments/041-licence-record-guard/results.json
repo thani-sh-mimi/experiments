@@ -1,0 +1,318 @@
+{
+  "tree": "thani-sh/learn-chess",
+  "main": "b52d418",
+  "dev70": "345ded5",
+  "runs": 9,
+  "host": "linux",
+  "bun": "1.4.4",
+  "summary": [
+    {
+      "shape": "main-clean",
+      "runs": 9,
+      "median": 95.2,
+      "min": 88.3,
+      "max": 98.8,
+      "exits": [
+        0
+      ],
+      "checkLine": ""
+    },
+    {
+      "shape": "main-check",
+      "runs": 9,
+      "median": 92.1,
+      "min": 89,
+      "max": 109.4,
+      "exits": [
+        0
+      ],
+      "checkLine": "25 paths named in ATTRIBUTION.md, every one a file that is here (7 globs and directories skipped), read in 0.50 ms"
+    },
+    {
+      "shape": "dev70-clean",
+      "runs": 9,
+      "median": 90.9,
+      "min": 88,
+      "max": 104,
+      "exits": [
+        0
+      ],
+      "checkLine": ""
+    },
+    {
+      "shape": "dev70-check",
+      "runs": 9,
+      "median": 89.6,
+      "min": 86.9,
+      "max": 103,
+      "exits": [
+        0
+      ],
+      "checkLine": "22 paths named in ATTRIBUTION.md, every one a file that is here (7 globs and directories skipped), read in 0.44 ms"
+    }
+  ],
+  "deltas": {
+    "main": {
+      "delta": -3.1,
+      "baselineSpread": 10.5
+    },
+    "dev70": {
+      "delta": -1.3,
+      "baselineSpread": 16
+    }
+  },
+  "rows": [
+    {
+      "shape": "main-clean",
+      "round": 1,
+      "ms": 95.2,
+      "exit": 0,
+      "checkLine": ""
+    },
+    {
+      "shape": "main-check",
+      "round": 1,
+      "ms": 109.4,
+      "exit": 0,
+      "checkLine": "25 paths named in ATTRIBUTION.md, every one a file that is here (7 globs and directories skipped), read in 0.50 ms"
+    },
+    {
+      "shape": "dev70-clean",
+      "round": 1,
+      "ms": 90.6,
+      "exit": 0,
+      "checkLine": ""
+    },
+    {
+      "shape": "dev70-check",
+      "round": 1,
+      "ms": 86.9,
+      "exit": 0,
+      "checkLine": "22 paths named in ATTRIBUTION.md, every one a file that is here (7 globs and directories skipped), read in 0.44 ms"
+    },
+    {
+      "shape": "dev70-check",
+      "round": 2,
+      "ms": 90.2,
+      "exit": 0,
+      "checkLine": "22 paths named in ATTRIBUTION.md, every one a file that is here (7 globs and directories skipped), read in 0.44 ms"
+    },
+    {
+      "shape": "dev70-clean",
+      "round": 2,
+      "ms": 88.1,
+      "exit": 0,
+      "checkLine": ""
+    },
+    {
+      "shape": "main-check",
+      "round": 2,
+      "ms": 93.8,
+      "exit": 0,
+      "checkLine": "25 paths named in ATTRIBUTION.md, every one a file that is here (7 globs and directories skipped), read in 2.48 ms"
+    },
+    {
+      "shape": "main-clean",
+      "round": 2,
+      "ms": 98.8,
+      "exit": 0,
+      "checkLine": ""
+    },
+    {
+      "shape": "main-clean",
+      "round": 3,
+      "ms": 88.3,
+      "exit": 0,
+      "checkLine": ""
+    },
+    {
+      "shape": "main-check",
+      "round": 3,
+      "ms": 89.2,
+      "exit": 0,
+      "checkLine": "25 paths named in ATTRIBUTION.md, every one a file that is here (7 globs and directories skipped), read in 0.49 ms"
+    },
+    {
+      "shape": "dev70-clean",
+      "round": 3,
+      "ms": 95.8,
+      "exit": 0,
+      "checkLine": ""
+    },
+    {
+      "shape": "dev70-check",
+      "round": 3,
+      "ms": 94.3,
+      "exit": 0,
+      "checkLine": "22 paths named in ATTRIBUTION.md, every one a file that is here (7 globs and directories skipped), read in 0.43 ms"
+    },
+    {
+      "shape": "dev70-check",
+      "round": 4,
+      "ms": 89.6,
+      "exit": 0,
+      "checkLine": "22 paths named in ATTRIBUTION.md, every one a file that is here (7 globs and directories skipped), read in 0.43 ms"
+    },
+    {
+      "shape": "dev70-clean",
+      "round": 4,
+      "ms": 92.1,
+      "exit": 0,
+      "checkLine": ""
+    },
+    {
+      "shape": "main-check",
+      "round": 4,
+      "ms": 92.1,
+      "exit": 0,
+      "checkLine": "25 paths named in ATTRIBUTION.md, every one a file that is here (7 globs and directories skipped), read in 0.59 ms"
+    },
+    {
+      "shape": "main-clean",
+      "round": 4,
+      "ms": 93,
+      "exit": 0,
+      "checkLine": ""
+    },
+    {
+      "shape": "main-clean",
+      "round": 5,
+      "ms": 97.5,
+      "exit": 0,
+      "checkLine": ""
+    },
+    {
+      "shape": "main-check",
+      "round": 5,
+      "ms": 89,
+      "exit": 0,
+      "checkLine": "25 paths named in ATTRIBUTION.md, every one a file that is here (7 globs and directories skipped), read in 0.52 ms"
+    },
+    {
+      "shape": "dev70-clean",
+      "round": 5,
+      "ms": 90.9,
+      "exit": 0,
+      "checkLine": ""
+    },
+    {
+      "shape": "dev70-check",
+      "round": 5,
+      "ms": 92.1,
+      "exit": 0,
+      "checkLine": "22 paths named in ATTRIBUTION.md, every one a file that is here (7 globs and directories skipped), read in 0.42 ms"
+    },
+    {
+      "shape": "dev70-check",
+      "round": 6,
+      "ms": 87.1,
+      "exit": 0,
+      "checkLine": "22 paths named in ATTRIBUTION.md, every one a file that is here (7 globs and directories skipped), read in 0.43 ms"
+    },
+    {
+      "shape": "dev70-clean",
+      "round": 6,
+      "ms": 98.8,
+      "exit": 0,
+      "checkLine": ""
+    },
+    {
+      "shape": "main-check",
+      "round": 6,
+      "ms": 98.3,
+      "exit": 0,
+      "checkLine": "25 paths named in ATTRIBUTION.md, every one a file that is here (7 globs and directories skipped), read in 0.49 ms"
+    },
+    {
+      "shape": "main-clean",
+      "round": 6,
+      "ms": 89.6,
+      "exit": 0,
+      "checkLine": ""
+    },
+    {
+      "shape": "main-clean",
+      "round": 7,
+      "ms": 96.8,
+      "exit": 0,
+      "checkLine": ""
+    },
+    {
+      "shape": "main-check",
+      "round": 7,
+      "ms": 90,
+      "exit": 0,
+      "checkLine": "25 paths named in ATTRIBUTION.md, every one a file that is here (7 globs and directories skipped), read in 0.47 ms"
+    },
+    {
+      "shape": "dev70-clean",
+      "round": 7,
+      "ms": 89,
+      "exit": 0,
+      "checkLine": ""
+    },
+    {
+      "shape": "dev70-check",
+      "round": 7,
+      "ms": 89.2,
+      "exit": 0,
+      "checkLine": "22 paths named in ATTRIBUTION.md, every one a file that is here (7 globs and directories skipped), read in 0.42 ms"
+    },
+    {
+      "shape": "dev70-check",
+      "round": 8,
+      "ms": 87.7,
+      "exit": 0,
+      "checkLine": "22 paths named in ATTRIBUTION.md, every one a file that is here (7 globs and directories skipped), read in 0.42 ms"
+    },
+    {
+      "shape": "dev70-clean",
+      "round": 8,
+      "ms": 88,
+      "exit": 0,
+      "checkLine": ""
+    },
+    {
+      "shape": "main-check",
+      "round": 8,
+      "ms": 94.9,
+      "exit": 0,
+      "checkLine": "25 paths named in ATTRIBUTION.md, every one a file that is here (7 globs and directories skipped), read in 0.49 ms"
+    },
+    {
+      "shape": "main-clean",
+      "round": 8,
+      "ms": 95.3,
+      "exit": 0,
+      "checkLine": ""
+    },
+    {
+      "shape": "main-clean",
+      "round": 9,
+      "ms": 88.7,
+      "exit": 0,
+      "checkLine": ""
+    },
+    {
+      "shape": "main-check",
+      "round": 9,
+      "ms": 89.3,
+      "exit": 0,
+      "checkLine": "25 paths named in ATTRIBUTION.md, every one a file that is here (7 globs and directories skipped), read in 1.20 ms"
+    },
+    {
+      "shape": "dev70-clean",
+      "round": 9,
+      "ms": 104,
+      "exit": 0,
+      "checkLine": ""
+    },
+    {
+      "shape": "dev70-check",
+      "round": 9,
+      "ms": 103,
+      "exit": 0,
+      "checkLine": "22 paths named in ATTRIBUTION.md, every one a file that is here (7 globs and directories skipped), read in 0.44 ms"
+    }
+  ]
+}
