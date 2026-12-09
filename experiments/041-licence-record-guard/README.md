@@ -52,7 +52,8 @@ for (const path of files) if (!(await exists(path))) problems.push(...);
 checks.push(`the licence record: ${files.length} paths ... read in ${ms} ms`);
 ```
 
-20 lines inserted, seven of them the block comment.
+20 lines inserted, seven of them the block comment — 12 lines of code, which is the
+"about 12 lines" the idea quoted.
 
 ## Results
 
@@ -97,7 +98,7 @@ What the check prints and what the gate does:
    exactly those four" describes a half-move; #92 is not one. The guard's value is
    against the next deletion that forgets the record, and the priced shape is what
    proves it works.
-3. **11 lines of code, not 12, and one `Bun.file` read.** The globs (`assets/map/**`,
+3. **12 lines of code, in a 20-line block, and one `Bun.file` read.** The globs (`assets/map/**`,
    `assets/map/prop-*.png`, `assets/map/marker-tower-*.png`, `assets/pieces/**`) and
    the three directories are skipped rather than expanded — expanding them would make
    the check answer a second question about which files may live in a directory.
