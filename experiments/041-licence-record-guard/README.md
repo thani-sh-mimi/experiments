@@ -69,8 +69,12 @@ Nine runs per shape, same host, `bun 1.4.4`, 2026-12-09.
 Delta on `main`: **−3.1 ms** against a **10.5 ms** spread of the unchanged shape.
 Delta on `dev70`: −1.3 ms against a 16.0 ms spread. **The run time cannot resolve
 this check** — the added median is *lower* than the clean one, which is what noise
-looks like. What can be quoted is the timer inside the check: it reads **0.44–0.50 ms**
-for one `Bun.file` read and 32 `exists` calls.
+looks like. What can be quoted is the timer inside the check: it reads a median
+**0.50 ms** on `main` (0.47–0.59 over seven of the nine runs, with two at 1.20 and
+2.48 ms) and **0.43 ms** on #92's head (0.42–0.44), for one `Bun.file` read and 25
+`exists` calls on `main` — 22 on #92's head, because its record names 22 paths; the
+32 spans on `main` are 25 files plus seven globs and directories filtered out before
+the loop.
 
 What the check prints and what the gate does:
 
